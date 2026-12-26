@@ -46,7 +46,7 @@ export async function runOne(spec: RunSpec): Promise<RunResult> {
   // `overload-control` is the strongest standard answer: adaptive concurrency at the edge and
   // expired work dropped at every queue, both decided locally with no central controller.
   const drops = name === 'drop-expired' || name === 'overload-control';
-  const edgePolicy = ['none', 'retry-budget', 'restart', 'drop-expired'].includes(name!) ? 'none'
+  const edgePolicy = ['none', 'retry-budget', 'restart', 'restart-services', 'drop-expired'].includes(name!) ? 'none'
     : name!.startsWith('controller') ? 'controller' : name === 'overload-control' ? `adaptive:${arg}` : spec.policy;
   const rescue = spec.mode === 'rescue';
   const stack = new Stack(spec.lane);
@@ -79,7 +79,7 @@ export async function runOne(spec: RunSpec): Promise<RunResult> {
       retryBudget: name === 'retry-budget' ? { fromMs: engageAt, ratio: Number(arg) } : null,
       ...(sc.surge ? { surge: { fromMs: warmMs, toMs: clear, factor: sc.surge } } : {}),
     };
-    const gen = spawn(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), 'loadgen.ts')],
+    const gen = spawn(process.execPath, ['--max-old-space-size=384', join(dirname(fileURLToPath(import.meta.url)), 'loadgen.ts')],
       { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, LOAD_SPEC: JSON.stringify(load) } });
     let complaint = '';
     gen.stderr!.on('data', (d) => { complaint += d; });
@@ -100,27 +100,28 @@ export async function runOne(spec: RunSpec): Promise<RunResult> {
         stack.start('controller');
         if (spec.sabotage?.kind === 'kill') void killController(spec.sabotage);
       }
-      else if (name === 'restart') void restartWhenStuck();
+      else if (name!.startsWith('restart')) void restartWhenStuck();
       if (rescue && drops) {
         await Promise.all([stack.p.catalog, stack.p.worker].map((p) => request('POST', p, '/control', { body: { always: true } })));
       }
       if (rescue && !['none', 'controller'].includes(edgePolicy)) await request('POST', stack.p.edge, '/policy', { body: { policy: edgePolicy } });
     };
-    /** The operator's fix: when most answers have been late for 3 s, restart every service. */
+    /** The operator's fix: when most answers have been late for one second (the same
+     *  evidence the controller waits for), restart every service. `restart-services` spares the cache. */
     const restartWhenStuck = async () => {
       let prev: EdgeMetrics | null = null, badFor = 0;
       while (!stop) {
-        await sleep(500);
+        await sleep(250);
         const m: EdgeMetrics | null = await request('GET', stack.p.edge, '/metrics', { timeoutMs: 1000 }).then((r) => JSON.parse(r.body), () => null);
         if (m && prev) {
           const f = m.flows[sc.flow]!, g = prev.flows[sc.flow]!;
           const good = f.good - g.good, bad = f.bad - g.bad;
-          badFor = bad > good ? badFor + 500 : 0;
+          badFor = bad > good ? badFor + 250 : 0;
         }
         prev = m;
-        if (badFor < 3000 || stop) continue;
+        if (badFor < 1000 || stop) continue;
         restarts++; badFor = 0; prev = null;
-        const parts = (['edge', 'catalog', 'worker', 'cache'] as const).filter((p) => stack.procs.has(p));
+        const parts = (['edge', 'catalog', 'worker', 'cache'] as const).filter((p) => stack.procs.has(p) && (p !== 'cache' || name === 'restart'));
         await Promise.all(parts.map((p) => stack.kill(p)));
         parts.forEach((p) => stack.start(p));
         await Promise.all(parts.map((p) => stack.ready(p)));
@@ -153,10 +154,11 @@ export async function runOne(spec: RunSpec): Promise<RunResult> {
     const lost = (await stack.db.query(`SELECT count(*)::int n FROM jobs WHERE state = 'expired' AND (deadline_at IS NULL OR finished_at < deadline_at)`)).rows[0].n;
     const loadResult: LoadResult = JSON.parse(readFileSync(out, 'utf8'));
     const marks = { faultMs: warmMs, clearMs, engageMs, endMs: end };
+    if (stack.crashes.length) throw new Error(stack.crashes.join(', '));
     const verdict = judge(loadResult, sc.flow, marks);
-    // A run that was already failing before the fault says nothing about recovering from it. Policies
-    // active from the start are exempt: refusing healthy traffic is their own result.
-    if (verdict.healthyRatio < 0.95 && (rescue || name === 'none')) throw new UnhealthyStart(`only ${(100 * verdict.healthyRatio).toFixed(0)}% answered in time before the fault`);
+    // A run that was already failing before the fault says nothing about recovering from it.
+    // In prevent mode every policy, including none, has to live with whatever happens.
+    if (verdict.healthyRatio < 0.95 && rescue) throw new UnhealthyStart(`only ${(100 * verdict.healthyRatio).toFixed(0)}% answered in time before the fault`);
     return {
       spec, startedAt: new Date(t0).toISOString(), marks, load: loadResult, controllerLog, restarts,
       verdict, jobs: Object.fromEntries(rows.map((r) => [r.state, r.n])), lostMustRunJobs: lost, limitGoneMs,

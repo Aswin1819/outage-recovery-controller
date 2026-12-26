@@ -20,7 +20,7 @@ export function summarise(runs: RunResult[]) {
   const spread = (xs: number[]) => xs.length ? { median: quantile(xs, 0.5), min: Math.min(...xs), max: Math.max(...xs) } : null;
   return {
     runs: v.length, recovered: times.length, recoverSeconds: spread(times), lostPercent: spread(lost), lostRequests: spread(v.map((x) => x.lost)),
-    lostInclFault: spread(v.map((x) => x.lost + x.lostDuringFault)), relapses: v.reduce((n, x) => n + x.relapses, 0),
+    relapses: v.reduce((n, x) => n + x.relapses, 0),
     otherFlowPercent: spread(v.map((x) => 100 * x.otherFlowRatio)), restarts: runs.reduce((n, r) => n + r.restarts, 0),
     interventions: runs.reduce((n, r) => n + r.controllerLog.filter((e) => (e as { from: string; to: string }).from === 'WATCH' && (e as { to: string }).to === 'DRAIN').length, 0),
     wronglyDroppedJobs: runs.reduce((n, r) => n + r.lostMustRunJobs, 0),

@@ -15,14 +15,15 @@ export type State = 'WATCH' | 'DRAIN' | 'PROBE' | 'RAMP';
 export interface Settings {
   sloMs: number;
   tickMs: number;
-  probeRate: number;
+  probeRate: number;       // first trickle, per second
+  minRate: number;         // the trickle is halved down to this if it still fails
   badRatio: number;        // below this share in time, the flow counts as failing
   goodRatio: number;       // at or above this share, more load may be admitted
   confirmTicks: number;    // consecutive failing ticks before acting
   minSamples: number;
   growFast: number;        // multiplier while far from the last trouble
   growSlow: number;        // multiplier near it
-  cut: number;             // multiplier on congestion
+  cut: number;             // on congestion, fall to this share of what was actually answered
   latencyShare: number;    // mean latency above this share of the deadline means congestion
   calmMs: number;          // no refusals for this long ends the intervention
   maxDrainMs: number;
@@ -31,8 +32,8 @@ export interface Settings {
 }
 
 export const DEFAULTS: Omit<Settings, 'sloMs'> = {
-  tickMs: 250, probeRate: 10, badRatio: 0.5, goodRatio: 0.9, confirmTicks: 4, minSamples: 4,
-  growFast: 1.35, growSlow: 1.05, cut: 0.75, latencyShare: 0.5, calmMs: 2000, maxDrainMs: 10_000,
+  tickMs: 250, probeRate: 10, minRate: 2, badRatio: 0.5, goodRatio: 0.9, confirmTicks: 4, minSamples: 4,
+  growFast: 1.6, growSlow: 1.1, cut: 0.6, latencyShare: 0.5, calmMs: 2000, maxDrainMs: 10_000,
   purge: true, ramp: true,
 };
 
@@ -50,6 +51,8 @@ export class Brain {
   reason = '';
   private rate = 0;
   private ceiling = Infinity;       // rate at which trouble last appeared
+  private trial = { good: 0, bad: 0, latencySumMs: 0 };
+  private slowMs = 0;               // mean latency that counts as congestion
   private since = 0;
   private prev: Observation | null = null;
   private recent: Delta[] = [];
@@ -62,7 +65,12 @@ export class Brain {
 
   /** Returns null when it does not trust what it sees: nothing is renewed and the lease runs out. */
   step(o: Observation): Directive | null {
-    if (!this.trustworthy(o)) { this.reason = 'metrics missing or impossible'; this.prev = null; this.recent = []; this.failing = 0; return null; }
+    if (!this.trustworthy(o)) { 
+      this.reason = 'metrics missing or impossible';
+      // One lost reading is bridged by the counters. After a long gap, start the evidence again.
+      if (this.prev && o.now - this.prev.now > this.s.tickMs * 8) { this.prev = null; this.recent = []; this.failing = 0; }
+      return null;
+    }
     const first = this.prev === null;
     const d = this.delta(o);
     this.prev = o;
@@ -70,7 +78,7 @@ export class Brain {
     if (first && this.state === 'WATCH' && o.edge!.rate !== null) { this.enter('PROBE', o.now, 'taking over an active limit'); this.rate = this.s.probeRate; }
     if (first || !d) return this.directive();
     this.recent.push(d);
-    if (this.recent.length > 4) this.recent.shift();
+    if (this.recent.length > 8) this.recent.shift();
 
     if (this.state === 'WATCH') this.watch(o);
     else if (this.state === 'DRAIN') this.drain(o);
@@ -118,14 +126,15 @@ export class Brain {
 
   /** The backend's own view must fit the edge's claim before healthy traffic is refused. */
   private backendAgrees(o: Observation): boolean {
-    if (!o.queue) return true; // the backend cannot even answer
+    if (!o.queue) return false;
     const t = this.total(4);
     // The minimum over the window: a busy queue has old work at moments, a stuck one all the time.
-    return t.minAge > this.s.sloMs * 0.4 || t.late > t.inTime || t.inTime + t.late === 0;
+    return t.minAge > this.s.sloMs * 0.4 || t.late > t.inTime;
   }
 
   private watch(o: Observation) {
-    const t = this.total(1);
+    let t = this.total(1);
+    if (t.n < this.s.minSamples) t = this.total(4); // low traffic: look at a whole second
     if (t.n >= this.s.minSamples) this.failing = t.ratio < this.s.badRatio ? this.failing + 1 : 0;
     if (this.failing < this.s.confirmTicks) return;
     if (!this.backendAgrees(o)) { this.reason = 'edge reports failure but the backend looks healthy'; return; }
@@ -141,36 +150,55 @@ export class Brain {
   }
 
   private probe(o: Observation) {
-    // Judge only requests admitted after the drain: skip one deadline, then use the last second.
-    if (o.now - this.since < this.s.tickMs * 2) { this.recent = []; return; }
-    const t = this.total(4);
-    if (t.n < this.s.minSamples) return;
-    if (t.ratio >= this.s.goodRatio) {
-      if (!this.s.ramp) { this.enter('WATCH', o.now, 'probe succeeded, limit removed at once'); return; }
-      this.lastShed = o.now;
-      this.enter('RAMP', o.now, `probe succeeded ${t.good}/${t.n}`);
-    } else this.reason = `fault still present: probe ${t.good}/${t.n}`;
+    // Skip two ticks, so that requests admitted before the drain do not count.
+    if (o.now - this.since < this.s.tickMs * 2) { this.trial = { good: 0, bad: 0, latencySumMs: 0 }; return; }
+    const d = this.recent.at(-1)!, t = this.trial;
+    t.good += d.good; t.bad += d.bad; t.latencySumMs += d.latencySumMs;
+    const n = t.good + t.bad;
+    if (n < this.s.minSamples) return;
+    this.trial = { good: 0, bad: 0, latencySumMs: 0 };
+    if (t.good / n < this.s.goodRatio) {
+      // Either the fault is still here, or even this trickle is too much for a very small system.
+      this.rate = Math.max(this.s.minRate, this.rate / 2);
+      this.reason = `still failing: probe ${t.good}/${n}`;
+      return;
+    }
+    if (!this.s.ramp) { this.enter('WATCH', o.now, 'probe succeeded, limit removed at once'); return; }
+    // The trickle also shows how fast this system is when idle.
+    this.slowMs = Math.min(this.s.sloMs * 0.9, Math.max(this.s.sloMs * this.s.latencyShare, 1.3 * (t.latencySumMs / n)));
+    this.lastShed = o.now;
+    this.enter('RAMP', o.now, `probe succeeded ${t.good}/${n}`);
   }
 
   private ramp(o: Observation) {
-    const t = this.total(2);
-    if (t.shed > 0) this.lastShed = o.now;
+    if (this.total(1).shed > 0) this.lastShed = o.now;
+    // The shortest recent period with enough answers to judge: half a second normally, up to 2 s at low rates.
+    let ticks = 2;
+    while (this.total(ticks).n < this.s.minSamples && ticks < this.recent.length) ticks++;
+    const t = this.total(ticks);
     if (t.n < this.s.minSamples) return;
-    if (t.ratio < this.s.badRatio) {
+    // After a cut, the requests already inside still come back late. Give the cut time to work.
+    const settling = o.now - this.lastCut < this.s.sloMs * 2;
+    if (t.ratio < this.s.badRatio && !settling) {
       if (++this.failing >= this.s.confirmTicks) { this.rate = this.s.probeRate; this.enter('DRAIN', o.now, 'collapsed again during readmission'); return; }
     } else this.failing = 0;
 
     const queueOld = o.queue !== null && o.queue.oldestAgeMs > this.s.sloMs * 0.3;
-    if (t.ratio < this.s.goodRatio || t.meanMs > this.s.sloMs * this.s.latencyShare || queueOld) {
-      if (o.now - this.lastCut >= this.s.sloMs) {
+    if (t.ratio < this.s.goodRatio || t.meanMs > this.slowMs || queueOld) {
+      // One cut, then time for the queue to empty. Repeated blind cuts would starve the system.
+      if (!settling) {
+        const delivered = (t.good * 1000) / (ticks * this.s.tickMs);
         this.ceiling = this.rate;
-        this.rate = Math.max(this.s.probeRate, this.rate * this.s.cut);
+        this.rate = Math.max(this.s.minRate, this.rate * 0.25, Math.min(this.rate, delivered) * this.s.cut);
         this.lastCut = o.now;
+        this.failing = 0;
         this.reason = `congested: cut to ${this.rate.toFixed(0)}/s`;
       }
       return;
     }
     if (o.now - this.lastShed >= this.s.calmMs) { this.enter('WATCH', o.now, 'all traffic admitted and healthy'); return; }
+    // What was too much three seconds ago may be fine now: a cache has warmed, a fault has ended.
+    if (o.now - this.lastCut > 3000) this.ceiling = Infinity;
     if (t.shed > 0) this.rate *= this.rate < this.ceiling * 0.8 ? this.s.growFast : this.s.growSlow;
   }
 }

@@ -60,12 +60,14 @@ test('stuck system: drain, probe, ramp, then let go', () => {
   assert.deepEqual(r.tick({ good: 40 }), { rate: null, dropExpired: false });
 });
 
-test('while the fault is still present the probe stays at the floor', () => {
+test('while the fault is still present the trickle only shrinks, down to its minimum', () => {
   const r = rig();
   r.tick();
   for (let i = 0; i < 4; i++) r.tick(stuck);
   r.tick({ age: 0 });
-  for (let i = 0; i < 100; i++) assert.equal(r.tick({ bad: 3, shed: 40, age: 100 })!.rate, DEFAULTS.probeRate);
+  let last = DEFAULTS.probeRate;
+  for (let i = 0; i < 100; i++) { const now = r.tick({ bad: 3, shed: 40, age: 100 })!.rate!; assert.ok(now <= last && now >= DEFAULTS.minRate); last = now; }
+  assert.equal(last, DEFAULTS.minRate);
   assert.equal(r.brain.state, 'PROBE');
 });
 
@@ -79,10 +81,10 @@ test('congestion during the ramp cuts the rate, at most once per deadline', () =
   assert.equal(r.tick({ good: 40, shed: 20, ms: 400 })!.rate, cut);
 });
 
-test('the rate never falls below the probe floor', () => {
+test('the rate never falls below its minimum', () => {
   const r = rig();
   toRamp(r);
-  for (let i = 0; i < 60; i++) { const d = r.tick({ good: 8, bad: 2, shed: 20, ms: 450 }); assert.ok(d!.rate! >= DEFAULTS.probeRate); }
+  for (let i = 0; i < 60; i++) { const d = r.tick({ good: 8, bad: 2, shed: 20, ms: 450 }); assert.ok(d!.rate! >= DEFAULTS.minRate); }
 });
 
 for (const [name, bad] of Object.entries({ NaN: NaN, negative: -5, infinite: Infinity, text: 'x' as never })) {
@@ -117,4 +119,22 @@ test('a restarted controller takes over an active limit instead of opening it', 
   r.edge.rate = 80;
   assert.equal(r.tick()!.rate, DEFAULTS.probeRate);
   assert.equal(r.brain.state, 'PROBE');
+});
+
+test('edge claims failure and the backend saw no work at all: no action', () => {
+  const r = rig();
+  r.tick();
+  for (let i = 0; i < 40; i++) assert.equal(r.tick({ bad: 40, inTime: 0, late: 0, age: 0 })!.rate, null);
+});
+
+test('a slow system is judged against its own idle speed, not a fixed share of the deadline', () => {
+  const r = rig();
+  r.tick();
+  for (let i = 0; i < 4; i++) r.tick(stuck);
+  r.tick({ age: 0 });
+  for (let i = 0; i < 12 && r.brain.state === 'PROBE'; i++) r.tick({ good: 1, shed: 3, ms: 320 });
+  assert.equal(r.brain.state, 'RAMP');
+  const before = r.tick({ good: 2, shed: 3, ms: 330 })!.rate!;
+  for (let i = 0; i < 8; i++) r.tick({ good: 2, shed: 3, ms: 330 });
+  assert.ok(r.tick({ good: 2, shed: 3, ms: 330 })!.rate! > before);
 });

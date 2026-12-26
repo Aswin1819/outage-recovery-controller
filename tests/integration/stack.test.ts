@@ -52,9 +52,10 @@ test('only expired jobs are discarded', { timeout: 60_000 }, async () => {
     s.env.JOB_COST_MS = '5';
     s.start('worker');
     await s.ready('worker');
-    await request('POST', s.p.worker, '/control', { body: { dropExpired: true, leaseMs: 5000, epoch: 1 } });
+    await request('POST', s.p.worker, '/control', { body: { dropExpired: true, leaseMs: 2000, epoch: 1 } });
     for (let i = 0; i < 100; i++) {
       await sleep(100);
+      await request('POST', s.p.worker, '/control', { body: { dropExpired: true, leaseMs: 2000, epoch: 1 } });
       if ((await get(s.p.worker)).queueDepth === 0) break;
     }
     await sleep(200);

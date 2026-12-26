@@ -12,7 +12,7 @@ pool.on('error', () => {});
 // Workers announce finished jobs; the edge wakes the caller that is waiting for that job.
 const waiting = new Map<string, () => void>();
 const listener = new pg.Client({ connectionString: pgUrl(process.env.PGDB!) });
-listener.on('error', () => process.exit(1));
+listener.on('error', (e) => { console.error(`[edge] lost the job listener: ${e.message}`); process.exit(1); });
 await listener.connect();
 await listener.query('LISTEN job_done');
 listener.on('notification', (n) => waiting.get(n.payload!)?.());

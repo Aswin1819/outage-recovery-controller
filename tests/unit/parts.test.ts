@@ -55,7 +55,7 @@ test('judge: never recovering is reported as such', () => {
   const v = judge(load([...fill(20, 10), ...fill(100, 0)]), 'read', marks);
   assert.equal(v.recovered, false);
   assert.equal(v.recoverMs, null);
-  assert.equal(v.lost, 800);
+  assert.equal(v.lost, 1000);
 });
 test('judge: recovery time counts from the end of the fault', () => {
   const v = judge(load([...fill(20, 10), ...fill(28, 0), ...fill(72, 10)]), 'read', marks);

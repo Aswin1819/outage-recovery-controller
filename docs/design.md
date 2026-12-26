@@ -14,7 +14,7 @@ A system can stay down after the fault that broke it has been removed. The fault
 4. It must do nothing when the system is only busy.
 5. If the controller dies or its metrics are wrong, the system must be no worse than without it.
 6. It must never discard work that someone may still want.
-7. Every policy gets the same place to act, the same load, the same seeds and a tuning pass.
+7. Every policy gets the same load, the same seeds and a tuning pass of three values. All act at the edge except the retry budget, which belongs in the client and is applied there.
 
 ## Non-goals
 
@@ -65,7 +65,7 @@ stateDiagram-v2
   [*] --> WATCH
   WATCH --> DRAIN: most answers late for 1 s,<br/>and the backend's own numbers agree
   DRAIN --> PROBE: waiting work is fresh (or 10 s passed)
-  PROBE --> PROBE: trickle fails: fault still present
+  PROBE --> PROBE: trickle fails: fault still present,<br/>or trickle too big, so halve it
   PROBE --> RAMP: trickle succeeds: fault is gone
   RAMP --> RAMP: grow while healthy, cut when slow
   RAMP --> DRAIN: collapses again
@@ -97,6 +97,7 @@ stateDiagram-v2
 | Edge wrongly reports failure | the backend disagrees; no action |
 | Edge **and** backend wrong in the same way | **not handled**: healthy traffic would be cut to the trickle until an operator stops the controller |
 | Fault never goes away | traffic held at the trickle, so requests that would have worked during a partial fault are lost |
+| Only a minority of requests in a flow are stuck | not noticed while more than half still succeed; it judges a flow as a whole |
 
 ## Experiment plan
 
@@ -105,9 +106,9 @@ Two questions, kept apart because mixing them misleads:
 - **Rescue** (main result): the system is already stuck. Four seconds after the fault is gone, a policy is switched on. How fast does it recover, and how many requests are lost after that moment?
 - **Prevent**: the policy is on from the start, as in normal operation. Does the system get stuck at all?
 
-Baselines: no action, retry budget, static load shedding, circuit breaker, full restart, dropping expired work, and *overload control* (adaptive concurrency plus dropping expired work). Each tunable baseline is swept over several values on separate seeds; the best single value over all three scenarios is used. The controller gets no per-scenario tuning either.
+Baselines: no action, retry budget, static load shedding (by rate and by concurrency), circuit breaker, full restart (with and without the cache), dropping expired work, and *overload control* (adaptive concurrency plus dropping expired work). Each tunable baseline is swept over several values on separate seeds; the best single value over all three scenarios is used. The controller gets no per-scenario tuning either.
 
-Recovery = the first moment after which 95% of requests over 3 s get an answer in time, and which still holds at the end. It is judged from the callers' side only.
+Recovery = the first moment from which 95% of requests over 3 s get an answer in time, with no later 3 s below 90%, and at least 95% over the last 5 s. It is judged from the callers' side only.
 
 ## Targets, set before any measurement
 
@@ -122,3 +123,12 @@ Recovery = the first moment after which 95% of requests over 3 s get an answer i
 | T7 | No wrongly discarded job in any run |
 
 Hypothesis that may well be false: no single baseline setting recovers all three scenarios.
+
+## Changes after the first design
+
+Written down because they affect how far the results can be trusted.
+
+- **Controller revised once.** The first version recovered every scenario but overshot while readmitting to a cold cache, collapsed again, and took about 13 s. It now cuts to a share of what was actually answered, gives a cut time to work, forgets old limits after 3 s, halves the trickle if it still fails, and judges speed against the system's own idle speed. This was developed on the tuning seeds only (901, 902). The baselines are standard algorithms and had no such revision, only their three-value sweep.
+- **Adversarial testing changed the code.** An independent tester found that a lying edge could cut healthy cached traffic to 6%, because "the backend did no work" was read as agreement. Missing backend data also counted as agreement. Both now mean "do not act". The tester also found that two request streams shared one random generator, so equal seeds did not give equal arrivals, and that the restart baseline was given a slower detector than the controller. All fixed before the final measurements.
+- **Held-out failures.** The same tester wrote two failures the controller was not tuned on. The tester ran the first version on them before the revision above, so they are unseen by the *tuning*, but one revision item (forgetting old limits) was prompted by a related case.
+- **Invalid runs are discarded and logged.** In `rescue` mode a run counts only if the system was healthy before the fault and no process died by itself. Every discarded run is listed in `results/raw/rejected.txt`. The laptop was short of memory, which killed processes at random.

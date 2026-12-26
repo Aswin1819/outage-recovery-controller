@@ -24,6 +24,10 @@
     "demo": "node src/harness/cli.ts demo",
     "tune": "node experiments/run.ts tune",
     "compare": "node experiments/run.ts compare",
-    "analyse": "node experiments/analyse.ts"
+    "analyse": "node experiments/analyse.ts",
+    "mutation": "node tests/mutation.mjs",
+    "heldout": "node experiments/run.ts heldout",
+    "long": "node experiments/run.ts long",
+    "report": "node experiments/analyse.ts && node experiments/report.ts"
   }
 }

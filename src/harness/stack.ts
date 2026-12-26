@@ -6,6 +6,8 @@ import { laneDb, pgUrl, ports } from '../lib/config.ts';
 import { request } from '../lib/http.ts';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/** Keeps many Node processes affordable on a small machine. */
+export const SMALL_HEAP = ['--max-old-space-size=96', '--max-semi-space-size=4', '--v8-pool-size=1'];
 export type Part = 'cache' | 'catalog' | 'worker' | 'edge' | 'controller';
 
 export class Stack {
@@ -13,6 +15,8 @@ export class Stack {
   readonly p: ReturnType<typeof ports>;
   readonly procs = new Map<Part, ChildProcess>();
   env: Record<string, string> = {};
+  /** Processes that died without being told to. Such a run is not a valid measurement. */
+  readonly crashes: string[] = [];
   db!: pg.Client;
   constructor(lane: number) { this.lane = lane; this.p = ports(lane); }
 
@@ -30,7 +34,7 @@ export class Stack {
 
   start(part: Part) {
     const file = part === 'controller' ? '../controller/main.ts' : `../services/${part}.ts`;
-    const child = spawn(process.execPath, [new URL(file, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')], {
+    const child = spawn(process.execPath, [...SMALL_HEAP, new URL(file, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')], {
       stdio: ['ignore', 'pipe', 'inherit'],
       env: {
         ...process.env, ...this.env, PORT: String(this.p[part]), PGDB: laneDb(this.lane),
@@ -39,6 +43,9 @@ export class Stack {
       },
     });
     child.stdout!.on('data', (d) => this.onOutput(part, String(d)));
+    child.once('exit', (code, signal) => {
+      if (this.procs.get(part) === child) this.crashes.push(`${part} exited by itself (${signal ?? code})`);
+    });
     this.procs.set(part, child);
   }
   onOutput: (part: Part, text: string) => void = () => {};

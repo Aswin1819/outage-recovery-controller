@@ -1,6 +1,7 @@
 // Every experiment as data. Run order is shuffled with a fixed seed, so slow drift in the machine
 // cannot favour one policy.
 import { rng } from '../src/lib/rng.ts';
+import { HELDOUT } from '../src/harness/heldout.ts';
 import type { RunSpec } from '../src/harness/run.ts';
 
 type Plan = Omit<RunSpec, 'lane'>[];
@@ -16,7 +17,7 @@ export const SWEEP: Record<string, string[]> = {
   controller: ['1.2', '1.35', '1.6'], // growth per step while readmitting
 };
 /** Not tunable. */
-export const FIXED = ['none', 'restart', 'drop-expired'];
+export const FIXED = ['none', 'restart', 'restart-services', 'drop-expired'];
 /** The controller with one part removed, to show what each part is worth. */
 export const ABLATIONS = ['controller-no-purge', 'controller-no-ramp'];
 
@@ -43,3 +44,10 @@ export function comparison(tuned: string[]): Plan {
     ...cross(['lock-no-retries'], ['none'], ['prevent'], seeds),
   ]);
 }
+
+/** Failures written by someone else after the controller was fixed. */
+export const heldout = (tuned: string[]) => shuffled(cross(Object.keys(HELDOUT), [...FIXED, ...tuned], ['rescue'], [1, 2, 3]));
+
+/** "Not recovered" within 20 s could mean "slow". Watch the ones that failed for 90 s. */
+export const long = (tuned: string[]) => shuffled(cross(FAILURES,
+  ['none', ...tuned.filter((t) => !/^(controller|overload-control)/.test(t))], ['rescue'], [1])).map((s) => ({ ...s, scale: { observeMs: 90_000 } }));

@@ -47,6 +47,7 @@ export class Breaker implements Policy {
   private window: { t: number; ok: boolean }[] = [];
   private state: 'closed' | 'open' | 'half' = 'closed';
   private openedAt = 0;
+  private halfOpenAt = 0;
   private trials = 0;
   private wins = 0;
   private readonly openMs: number;
@@ -55,13 +56,14 @@ export class Breaker implements Policy {
   admit(now: number) {
     if (this.state === 'open') {
       if (now - this.openedAt < this.openMs) return false;
-      this.state = 'half'; this.trials = 0; this.wins = 0;
+      this.state = 'half'; this.halfOpenAt = now; this.trials = 0; this.wins = 0;
     }
     if (this.state === 'half') return this.trials < this.trialCount && ++this.trials > 0;
     return true;
   }
-  done(ok: boolean, _ms: number, now: number) {
+  done(ok: boolean, ms: number, now: number) {
     if (this.state === 'half') {
+      if (now - ms < this.halfOpenAt) return; // admitted before the pause: not a trial
       if (!ok) return this.trip(now);
       if (++this.wins >= this.trialCount) { this.state = 'closed'; this.window = []; }
       return;

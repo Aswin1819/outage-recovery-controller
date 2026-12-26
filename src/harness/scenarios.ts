@@ -1,5 +1,6 @@
 import pg from 'pg';
 import { laneDb, pgUrl, type Flow } from '../lib/config.ts';
+import { HELDOUT } from './heldout.ts';
 import type { Stream } from './loadgen.ts';
 import type { Stack } from './stack.ts';
 
@@ -73,4 +74,5 @@ export const SCENARIOS: Record<string, Scenario> = {
     streams: [{ flow: 'read', path: 'search', rps: 130, attempts: 4 }, { flow: 'job', path: 'job', rps: 20, attempts: 2 }],
     trigger: null,
   },
+  ...HELDOUT,
 };

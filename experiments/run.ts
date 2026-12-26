@@ -1,19 +1,20 @@
-// node experiments/run.ts tune|compare [lanes] [maxMinutes]
+// node experiments/run.ts tune|compare|heldout|long [lanes] [maxMinutes]
 // Resumable: finished runs are skipped, so a long set can be split into several short holds.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { cpus, totalmem, release } from 'node:os';
 import { join } from 'node:path';
 import { startPostgres } from '../src/harness/postgres.ts';
 import { fileName, runOne, save } from '../src/harness/run.ts';
-import { comparison, tuning } from './plans.ts';
+import { comparison, heldout, long, tuning } from './plans.ts';
 
-const [stage, lanesArg = '4', minutesArg = '18'] = process.argv.slice(2);
-if (stage !== 'tune' && stage !== 'compare') throw new Error('usage: run.ts tune|compare [lanes] [maxMinutes]');
+const [stage = '', lanesArg = '3', minutesArg = '18'] = process.argv.slice(2);
+const plans = { compare: comparison, heldout, long };
+if (stage !== 'tune' && !(stage in plans)) throw new Error('usage: run.ts tune|compare|heldout|long [lanes] [maxMinutes]');
 const dir = join('results', 'raw', stage);
 mkdirSync(dir, { recursive: true });
 
 const tunedFile = join('results', 'tuned.json');
-const plan = stage === 'tune' ? tuning() : comparison(JSON.parse(readFileSync(tunedFile, 'utf8')).chosen);
+const plan = stage === 'tune' ? tuning() : plans[stage as keyof typeof plans](JSON.parse(readFileSync(tunedFile, 'utf8')).chosen);
 const todo = plan.filter((s) => !existsSync(join(dir, fileName(s))));
 const lanes = Number(lanesArg), stopAt = Date.now() + Number(minutesArg) * 60_000 - 60_000;
 console.log(`${stage}: ${plan.length} runs planned, ${todo.length} to do, ${lanes} at a time`);

@@ -12,10 +12,10 @@ const machine = JSON.parse(readFileSync('results/machine.json', 'utf8'));
 const pick = (scenario: string, mode: string, policy: string) => runs.filter((r) => r.spec.scenario === scenario && r.spec.mode === mode && r.spec.policy === policy);
 const policies = [...new Set(runs.map((r) => r.spec.policy))];
 const find = (p: string) => policies.find((x) => x.split(':')[0] === p)!;
-const ORDER = ['none', 'retry-budget', 'static-rate', 'static-concurrency', 'breaker', 'restart', 'drop-expired', 'overload-control', 'controller'].map(find).filter(Boolean);
+const ORDER = ['none', 'retry-budget', 'static-rate', 'static-concurrency', 'breaker', 'restart', 'restart-services', 'drop-expired', 'overload-control', 'controller'].map(find).filter(Boolean);
 const NAME: Record<string, string> = {
   none: 'No action', 'retry-budget': 'Retry budget', 'static-rate': 'Static rate limit', 'static-concurrency': 'Static concurrency limit', breaker: 'Circuit breaker',
-  restart: 'Full restart', 'drop-expired': 'Drop expired work', 'overload-control': 'Local overload control', controller: 'Recovery controller',
+  restart: 'Full restart', 'restart-services': 'Restart, keep cache', 'drop-expired': 'Drop expired work', 'overload-control': 'Local overload control', controller: 'Recovery controller',
 };
 const name = (p: string) => NAME[p.split(':')[0]!]!;
 const TITLE: Record<string, string> = { 'retry-storm': 'Retry storm', 'cold-cache': 'Cold cache', 'stale-queue': 'Stale queue' };

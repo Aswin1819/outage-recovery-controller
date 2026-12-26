@@ -3,7 +3,7 @@
 // got an answer in time on any attempt.
 import { writeFileSync } from 'node:fs';
 import { SLO, type Flow } from '../lib/config.ts';
-import { request } from '../lib/http.ts';
+import { agent, request } from '../lib/http.ts';
 import { rng } from '../lib/rng.ts';
 
 export interface Stream { flow: Flow; path: 'search' | 'item' | 'job'; rps: number; attempts: number; keys?: number; mustRun?: number }
@@ -18,7 +18,6 @@ export interface LoadResult { binMs: number; flows: Partial<Record<Flow, { offer
 
 const BIN = 250;
 const spec: LoadSpec = JSON.parse(process.env.LOAD_SPEC!);
-const random = rng(spec.seed);
 const result: LoadResult = { binMs: BIN, flows: {} };
 const bins = Math.ceil(spec.durationMs / BIN);
 for (const s of spec.streams) {
@@ -54,7 +53,9 @@ async function user(s: Stream, bin: number, key: number, must: boolean) {
 }
 
 const inflight = new Set<Promise<void>>();
-async function run(s: Stream) {
+async function run(s: Stream, index: number) {
+  // One generator per stream, otherwise timing decides which stream gets which number.
+  const random = rng(spec.seed * 1000 + index);
   let at = 0;
   for (;;) {
     const surging = spec.surge && at >= spec.surge.fromMs && at < spec.surge.toMs;
@@ -73,4 +74,6 @@ async function run(s: Stream) {
 await Promise.all(spec.streams.map(run));
 await Promise.race([Promise.all(inflight), sleep(8000)]);
 writeFileSync(spec.out, JSON.stringify(result));
-process.exit(0);
+// Node on Windows can abort if it exits while many sockets are closing, so close them first.
+agent.destroy();
+setTimeout(() => process.exit(0), 200);
