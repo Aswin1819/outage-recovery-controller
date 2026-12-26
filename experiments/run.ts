@@ -1,0 +1,40 @@
+// node experiments/run.ts tune|compare [lanes] [maxMinutes]
+// Resumable: finished runs are skipped, so a long set can be split into several short holds.
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpus, totalmem, release } from 'node:os';
+import { join } from 'node:path';
+import { startPostgres } from '../src/harness/postgres.ts';
+import { fileName, runOne, save } from '../src/harness/run.ts';
+import { comparison, tuning } from './plans.ts';
+
+const [stage, lanesArg = '4', minutesArg = '18'] = process.argv.slice(2);
+if (stage !== 'tune' && stage !== 'compare') throw new Error('usage: run.ts tune|compare [lanes] [maxMinutes]');
+const dir = join('results', 'raw', stage);
+mkdirSync(dir, { recursive: true });
+
+const tunedFile = join('results', 'tuned.json');
+const plan = stage === 'tune' ? tuning() : comparison(JSON.parse(readFileSync(tunedFile, 'utf8')).chosen);
+const todo = plan.filter((s) => !existsSync(join(dir, fileName(s))));
+const lanes = Number(lanesArg), stopAt = Date.now() + Number(minutesArg) * 60_000 - 60_000;
+console.log(`${stage}: ${plan.length} runs planned, ${todo.length} to do, ${lanes} at a time`);
+
+writeFileSync(join('results', 'machine.json'), JSON.stringify({
+  cpu: cpus()[0]!.model.trim(), logicalCores: cpus().length, memoryGB: +(totalmem() / 2 ** 30).toFixed(1),
+  os: `${process.platform} ${release()}`, node: process.version, date: new Date().toISOString().slice(0, 10), lanes,
+}, null, 2));
+
+const stop = await startPostgres();
+let failed = 0;
+const rejects = join('results', 'raw', 'rejected.txt'); // every discarded run is recorded, with the reason
+await Promise.all(Array.from({ length: lanes }, async (_, lane) => {
+  for (let spec = todo.shift(); spec && Date.now() < stopAt; spec = todo.shift()) {
+    try { save(dir, await runOne({ ...spec, lane })); } catch (e) {
+      failed++;
+      appendFileSync(rejects, `${stage} ${fileName(spec)}: ${(e as Error).message.split('\n')[0]}\n`);
+    }
+  }
+}));
+await stop();
+const left = plan.filter((s) => !existsSync(join(dir, fileName(s)))).length;
+console.log(`left: ${left}, failed attempts: ${failed}`);
+process.exit(0);

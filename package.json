@@ -1,0 +1,29 @@
+{
+  "name": "outage-recovery-controller",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A controller that recovers a stuck system after the original fault is gone, without being told the cause",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "embedded-postgres": "18.4.0-beta.17",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "8.23.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.ts\"",
+    "typecheck": "tsc -p .",
+    "test:integration": "node --test --test-concurrency=1 \"tests/integration/*.test.ts\" \"tests/failure/*.test.ts\"",
+    "demo": "node src/harness/cli.ts demo",
+    "tune": "node experiments/run.ts tune",
+    "compare": "node experiments/run.ts compare",
+    "analyse": "node experiments/analyse.ts"
+  }
+}
