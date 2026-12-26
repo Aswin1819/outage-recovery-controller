@@ -47,7 +47,7 @@ test('breaker opens on errors, tries again, and closes on success', () => {
   assert.ok(b.admit(1120));
 });
 
-const load = (good: number[]) => ({ binMs: 250, flows: { read: { offered: good.map(() => 10), good, attempts: [] } } });
+const load = (good: number[]) => ({ binMs: 250, socketErrors: 0, flows: { read: { offered: good.map(() => 10), good, attempts: [] } } });
 const fill = (n: number, v: number) => Array<number>(n).fill(v);
 const marks = { faultMs: 5000, clearMs: 10_000, engageMs: 0, endMs: 30_000 };
 

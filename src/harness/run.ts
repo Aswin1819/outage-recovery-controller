@@ -38,7 +38,7 @@ export interface RunResult {
   /** State of the laptop during the run: lowest free memory, and the longest the harness itself was held up. */
   machine: { minFreeMB: number; maxStallMs: number };
 }
-const MAX_STALL_MS = 1000;
+const MAX_STALL_MS = 250; // half of the shortest deadline
 
 export class UnhealthyStart extends Error {}
 
@@ -103,6 +103,7 @@ export async function runOne(spec: RunSpec): Promise<RunResult> {
     ]);
     const until = (ms: number) => sleep(Math.max(0, t0 + ms - Date.now()));
 
+    const invalid = (e: Error) => { if (!stop) stack.crashes.push(e.message); };
     const engage = async () => {
       if (name!.startsWith('controller')) {
         if (spec.sabotage?.kind === 'metrics') {
@@ -110,9 +111,12 @@ export async function runOne(spec: RunSpec): Promise<RunResult> {
           stack.env.CONTROLLER_EDGE_PORT = String(stack.p.edge + 5);
         }
         stack.start('controller');
+        // On a laptop short of memory a process sometimes never finishes starting. Nothing waits for
+        // the controller (a slow start counts against it), but if it never starts the run is invalid.
+        if (spec.sabotage?.kind !== 'kill') stack.ready('controller').catch(invalid);
         if (spec.sabotage?.kind === 'kill') void killController(spec.sabotage);
       }
-      else if (name!.startsWith('restart')) void restartWhenStuck();
+      else if (name!.startsWith('restart')) restartWhenStuck().catch(invalid);
       if (rescue && drops) {
         await Promise.all([stack.p.catalog, stack.p.worker].map((p) => request('POST', p, '/control', { body: { always: true } })));
       }
@@ -168,6 +172,7 @@ export async function runOne(spec: RunSpec): Promise<RunResult> {
     const marks = { faultMs: warmMs, clearMs, engageMs, endMs: end };
     if (stack.crashes.length) throw new Error(stack.crashes.join(', '));
     if (machine.maxStallMs > MAX_STALL_MS) throw new Error(`the machine stalled for ${machine.maxStallMs} ms`);
+    if (loadResult.socketErrors) throw new Error(`the machine ran out of sockets ${loadResult.socketErrors} times`);
     const verdict = judge(loadResult, sc.flow, marks);
     // A run that was already failing before the fault says nothing about recovering from it.
     // In prevent mode every policy, including none, has to live with whatever happens.

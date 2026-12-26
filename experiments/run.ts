@@ -33,6 +33,7 @@ await Promise.all(Array.from({ length: lanes }, async (_, lane) => {
   for (let spec = todo.shift(); spec && Date.now() < stopAt && !diskLow(); spec = todo.shift()) {
     try { save(dir, await runOne({ ...spec, lane })); } catch (e) {
       failed++;
+      await new Promise((r) => setTimeout(r, 5000)); // the usual reason is a shortage that passes
       appendFileSync(rejects, `${stage} ${fileName(spec)}: ${(e as Error).message.split('\n')[0]}\n`);
     }
   }

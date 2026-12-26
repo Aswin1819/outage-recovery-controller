@@ -14,11 +14,11 @@ export interface LoadSpec {
   surge?: { fromMs: number; toMs: number; factor: number };
 }
 /** Counts per 250 ms of arrival time, per flow. */
-export interface LoadResult { binMs: number; flows: Partial<Record<Flow, { offered: number[]; good: number[]; attempts: number[] }>> }
+export interface LoadResult { binMs: number; /** Sockets this machine could not provide. Any at all makes the run invalid. */ socketErrors: number; flows: Partial<Record<Flow, { offered: number[]; good: number[]; attempts: number[] }>> }
 
 const BIN = 250;
 const spec: LoadSpec = JSON.parse(process.env.LOAD_SPEC!);
-const result: LoadResult = { binMs: BIN, flows: {} };
+const result: LoadResult = { binMs: BIN, socketErrors: 0, flows: {} };
 const bins = Math.ceil(spec.durationMs / BIN);
 for (const s of spec.streams) {
   result.flows[s.flow] = { offered: Array(bins).fill(0), good: Array(bins).fill(0), attempts: Array(bins + 40).fill(0) };
@@ -45,7 +45,10 @@ async function user(s: Stream, bin: number, key: number, must: boolean) {
     const sent = Date.now();
     const b = Math.floor((sent - start) / BIN);
     if (b < f.attempts.length) f.attempts[b]!++;
-    const r = await request(s.path === 'job' ? 'POST' : 'GET', spec.port, path, { timeoutMs: SLO[s.flow] + 250 }).catch(() => null);
+    const r = await request(s.path === 'job' ? 'POST' : 'GET', spec.port, path, { timeoutMs: SLO[s.flow] + 250 }).catch((e: NodeJS.ErrnoException) => {
+      if (e.code === 'ENOBUFS' || e.code === 'EADDRINUSE') result.socketErrors++;
+      return null;
+    });
     if (r?.status === 200) { f.good[bin]!++; return; }
     if (attempt >= s.attempts || !mayRetry(s.flow)) return;
     await sleep(50 * 2 ** (attempt - 1) * (0.5 + Math.random()));
