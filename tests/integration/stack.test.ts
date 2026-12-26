@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { startPostgres } from '../../src/harness/postgres.ts';
-import { runOne, type RunResult, type RunSpec } from '../../src/harness/run.ts';
+import { runValid, type RunResult, type RunSpec } from '../../src/harness/run.ts';
 import { Stack } from '../../src/harness/stack.ts';
 import { request } from '../../src/lib/http.ts';
 
@@ -13,10 +13,10 @@ after(async () => { await stop(); });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const get = async (port: number) => JSON.parse((await request('GET', port, '/metrics')).body);
 
-test('failures persist without help and end with the controller', { timeout: 120_000 }, async () => {
+test('failures persist without help and end with the controller', { timeout: 300_000 }, async () => {
   const scale = { warmMs: 4000, faultMs: 5000, stuckMs: 3000, observeMs: 13_000 };
   const cases: Omit<RunSpec, 'lane'>[] = ['retry-storm', 'stale-queue'].flatMap((scenario) => ['none', 'controller'].map((policy) => ({ scenario, policy, mode: 'rescue' as const, seed: 7, scale })));
-  const results: RunResult[] = await Promise.all(cases.map((c, lane) => runOne({ ...c, lane })));
+  const results: RunResult[] = await Promise.all(cases.map((c, lane) => runValid({ ...c, lane })));
   for (const r of results) {
     const label = `${r.spec.scenario}/${r.spec.policy}: ${JSON.stringify(r.verdict)}`;
     assert.equal(r.verdict.recovered, r.spec.policy === 'controller', label);

@@ -1,6 +1,7 @@
 // Runs one experiment on one lane and writes one JSON file.
 import { spawn } from 'node:child_process';
 import type { Server } from 'node:http';
+import { freemem } from 'node:os';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,11 +31,14 @@ export interface RunSpec {
 export interface RunResult {
   spec: RunSpec; startedAt: string;
   marks: { faultMs: number; clearMs: number; engageMs: number; endMs: number };
-  verdict: Verdict; load: LoadResult; controllerLog: unknown[]; restarts: number;
+  verdict: Verdict; load: LoadResult; controllerLog: unknown[]; restarts: number; controllerDied: boolean;
   jobs: Record<string, number>; lostMustRunJobs: number;
   /** After the controller was killed: how long until the edge had no limit left. */
   limitGoneMs: number | null;
+  /** State of the laptop during the run: lowest free memory, and the longest the harness itself was held up. */
+  machine: { minFreeMB: number; maxStallMs: number };
 }
+const MAX_STALL_MS = 1000;
 
 export class UnhealthyStart extends Error {}
 
@@ -61,6 +65,14 @@ export async function runOne(spec: RunSpec): Promise<RunResult> {
   if (name === 'controller' && arg) stack.env.CONTROLLER_SETTINGS = JSON.stringify({ growFast: Number(arg) });
   if (name === 'controller-no-purge') stack.env.CONTROLLER_SETTINGS = JSON.stringify({ purge: false });
   if (name === 'controller-no-ramp') stack.env.CONTROLLER_SETTINGS = JSON.stringify({ ramp: false });
+  const machine = { minFreeMB: Infinity, maxStallMs: 0 };
+  let lastBeat = performance.now();
+  const beat = setInterval(() => {
+    const now = performance.now();
+    machine.maxStallMs = Math.max(machine.maxStallMs, Math.round(now - lastBeat - 100));
+    machine.minFreeMB = Math.min(machine.minFreeMB, Math.round(freemem() / 2 ** 20));
+    lastBeat = now;
+  }, 100);
   const out = join('.data', `load-${spec.lane}.json`);
   mkdirSync('.data', { recursive: true });
   rmSync(out, { force: true });
@@ -83,7 +95,7 @@ export async function runOne(spec: RunSpec): Promise<RunResult> {
       { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, LOAD_SPEC: JSON.stringify(load) } });
     let complaint = '';
     gen.stderr!.on('data', (d) => { complaint += d; });
-    const genDone = new Promise<void>((res, rej) => gen.once('exit', (c, sig) => (c === 0 ? res() : rej(new Error(`load generator failed (${sig ?? c}): ${complaint}`)))));
+    const genDone = new Promise<void>((res, rej) => gen.once('exit', (c, sig) => (c === 0 ? res() : rej(new Error(`load generator failed (${sig ?? c}): ${complaint.split('\n').find((l) => /Error/.test(l)) ?? ''}`)))));
     genDone.catch(() => {}); // reported where it is awaited
     const t0 = await Promise.race([
       new Promise<number>((r) => gen.stdout!.once('data', (d) => r(Number(String(d))))),
@@ -155,18 +167,30 @@ export async function runOne(spec: RunSpec): Promise<RunResult> {
     const loadResult: LoadResult = JSON.parse(readFileSync(out, 'utf8'));
     const marks = { faultMs: warmMs, clearMs, engageMs, endMs: end };
     if (stack.crashes.length) throw new Error(stack.crashes.join(', '));
+    if (machine.maxStallMs > MAX_STALL_MS) throw new Error(`the machine stalled for ${machine.maxStallMs} ms`);
     const verdict = judge(loadResult, sc.flow, marks);
     // A run that was already failing before the fault says nothing about recovering from it.
     // In prevent mode every policy, including none, has to live with whatever happens.
     if (verdict.healthyRatio < 0.95 && rescue) throw new UnhealthyStart(`only ${(100 * verdict.healthyRatio).toFixed(0)}% answered in time before the fault`);
     return {
-      spec, startedAt: new Date(t0).toISOString(), marks, load: loadResult, controllerLog, restarts,
-      verdict, jobs: Object.fromEntries(rows.map((r) => [r.state, r.n])), lostMustRunJobs: lost, limitGoneMs,
+      spec, startedAt: new Date(t0).toISOString(), marks, load: loadResult, controllerLog, restarts, controllerDied: stack.controllerDied,
+      verdict, jobs: Object.fromEntries(rows.map((r) => [r.state, r.n])), lostMustRunJobs: lost, limitGoneMs, machine,
     };
   } finally {
+    clearInterval(beat);
     stop = true;
     for (const l of liars) { l.close(); l.closeAllConnections(); }
     await stack.stopAll();
+  }
+}
+
+/** Repeats a run that was invalid (a process died, or it was not healthy before the fault). */
+export async function runValid(spec: RunSpec, onInvalid: (why: string) => void = () => {}): Promise<RunResult> {
+  for (let attempt = 1; ; attempt++) {
+    try { return await runOne(spec); } catch (e) {
+      onInvalid((e as Error).message);
+      if (attempt === 3) throw e;
+    }
   }
 }
 

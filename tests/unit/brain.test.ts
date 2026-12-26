@@ -108,6 +108,28 @@ test('missing metrics during an intervention: nothing is renewed', () => {
   assert.equal(r.tick({}, (o) => ({ ...o, edge: null })), null);
 });
 
+test('after a gap longer than a lease the controller starts again from nothing', () => {
+  const r = rig();
+  toRamp(r);
+  for (let i = 0; i < 10; i++) assert.equal(r.tick({ good: 5 }, (o) => ({ ...o, edge: null })), null);
+  assert.deepEqual(r.tick({ good: 5, shed: 35 }), { rate: null, dropExpired: false });
+  assert.equal(r.brain.state, 'WATCH');
+});
+
+test('an edge that restarted during a long gap does not block the controller for ever', () => {
+  const r = rig();
+  r.tick(); r.tick({ good: 5, bad: 500, ms: 500 });
+  for (let i = 0; i < 10; i++) r.tick({}, (o) => ({ ...o, edge: null }));
+  r.edge.offered = 900; r.edge.good = 890; r.edge.bad = 10; // more requests than before, fewer failures
+  assert.notEqual(r.tick({ good: 40 }), null);
+});
+
+test('a backend that keeps going silent is not taken as agreement', () => {
+  const r = rig();
+  r.tick();
+  for (let i = 0; i < 60; i++) assert.equal(r.tick(stuck, (o) => (i % 3 === 2 ? { ...o, queue: null } : o))!.rate, null);
+});
+
 test('edge claims failure but the backend is healthy: no action', () => {
   const r = rig();
   r.tick();

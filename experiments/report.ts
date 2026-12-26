@@ -1,24 +1,28 @@
 // node experiments/report.ts : builds results/report.html from results/raw, with no external assets.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { SCENARIOS } from '../src/harness/scenarios.ts';
 import type { RunResult } from '../src/harness/run.ts';
-import { FAILURES } from './plans.ts';
-import { quantile, summarise } from './analyse.ts';
+import { ABLATIONS, FAILURES, UNFRIENDLY_CASES } from './plans.ts';
+import { load, missing, quantile, summarise } from './analyse.ts';
 
-const dir = join('results', 'raw', 'compare');
-const runs: RunResult[] = readdirSync(dir).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')));
+const holes = missing();
+if (holes.length) { console.error(`${holes.length} planned runs have no result:\n${holes.join('\n')}`); process.exit(1); }
+const runs = load('compare');
+const rejected = existsSync('results/raw/rejected.txt') ? readFileSync('results/raw/rejected.txt', 'utf8').trim().split('\n').length : 0;
 const machine = JSON.parse(readFileSync('results/machine.json', 'utf8'));
-const pick = (scenario: string, mode: string, policy: string) => runs.filter((r) => r.spec.scenario === scenario && r.spec.mode === mode && r.spec.policy === policy);
+const pick = (scenario: string, mode: string, policy: string, from: RunResult[] = runs) => from.filter((r) => r.spec.scenario === scenario && r.spec.mode === mode && r.spec.policy === policy);
 const policies = [...new Set(runs.map((r) => r.spec.policy))];
 const find = (p: string) => policies.find((x) => x.split(':')[0] === p)!;
 const ORDER = ['none', 'retry-budget', 'static-rate', 'static-concurrency', 'breaker', 'restart', 'restart-services', 'drop-expired', 'overload-control', 'controller'].map(find).filter(Boolean);
 const NAME: Record<string, string> = {
   none: 'No action', 'retry-budget': 'Retry budget', 'static-rate': 'Static rate limit', 'static-concurrency': 'Static concurrency limit', breaker: 'Circuit breaker',
   restart: 'Full restart', 'restart-services': 'Restart, keep cache', 'drop-expired': 'Drop expired work', 'overload-control': 'Local overload control', controller: 'Recovery controller',
+  'controller-no-purge': 'Controller without clearing expired work', 'controller-no-ramp': 'Controller without gradual readmission',
 };
 const name = (p: string) => NAME[p.split(':')[0]!]!;
-const TITLE: Record<string, string> = { 'retry-storm': 'Retry storm', 'cold-cache': 'Cold cache', 'stale-queue': 'Stale queue' };
+const TITLE: Record<string, string> = { 'retry-storm': 'Retry storm', 'cold-cache': 'Cold cache', 'stale-queue': 'Stale queue',
+  busy: 'Busy, nothing broken', 'short-surge': 'Short surge', 'lock-no-retries': 'Lock, callers never retry', 'surge-both-flows': 'Surge on both flows', 'hidden-minority': 'Hidden minority',
+  'fault-returns': 'Fault returns', 'endless-partial': 'Fault never ends, part of the flow works', 'endless-half-capacity': 'Half the capacity gone for good', 'small-slow': 'Small slow system' };
 const one = (x: number) => x.toFixed(1);
 
 /** Median share answered in time per second across seeds. */
@@ -62,13 +66,13 @@ function lostBars(scenario: string): string {
   }).join('')}</svg></figure>`;
 }
 
-function table(mode: string, scenarios: string[]): string {
+function table(mode: string, scenarios: string[], from: RunResult[] = runs, order: string[] = ORDER): string {
   return `<div class="scroll"><table><thead><tr><th>Scenario</th><th>Policy</th><th>Recovered</th><th>Seconds to recover, median (range)</th><th>Requests lost, median (range)</th><th>Relapses</th><th>Other flow answered</th></tr></thead><tbody>${
-    scenarios.flatMap((sc) => ORDER.map((p) => {
-      const rs = pick(sc, mode, p);
+    scenarios.flatMap((sc) => order.map((p) => {
+      const rs = pick(sc, mode, p, from);
       if (!rs.length) return '';
       const s = summarise(rs), t = s.recoverSeconds, l = s.lostPercent!;
-      return `<tr${p === 'controller' ? ' class="us"' : ''}><td>${TITLE[sc] ?? sc}</td><td>${name(p)}${p.includes(':') ? ` <small>${p.split(':')[1]}</small>` : ''}</td><td>${s.recovered}/${s.runs}</td><td>${t ? `${t.median.toFixed(2)} (${t.min.toFixed(2)}–${t.max.toFixed(2)})` : 'never'}</td><td>${one(l.median)}% (${one(l.min)}–${one(l.max)})</td><td>${s.relapses}</td><td>${one(s.otherFlowPercent!.median)}%</td></tr>`;
+      return `<tr${p === 'controller' ? ' class="us"' : ''}><td>${TITLE[sc] ?? sc}</td><td>${name(p)}${p.includes(':') ? ` <small>${p.split(':')[1]}</small>` : ''}</td><td>${s.recovered}/${s.runs}</td><td>${t ? `${t.median.toFixed(2)} (${t.min.toFixed(2)}–${t.max.toFixed(2)})` : '–'}</td><td>${one(l.median)}% (${one(l.min)}–${one(l.max)})</td><td>${s.relapses}</td><td>${one(s.otherFlowPercent!.median)}%</td></tr>`;
     })).join('')}</tbody></table></div>`;
 }
 
@@ -95,8 +99,12 @@ ${extra}
 <div class="key"><span><i style="background:var(--s2)"></i>No action</span><span><i style="background:var(--s3)"></i>Local overload control</span><span><i style="background:var(--s1)"></i>Recovery controller</span></div>
 ${FAILURES.map(timeline).join('')}
 <h2>Requests lost after help was switched on</h2><p>Bar: median. Line: lowest to highest run. The second number is runs that recovered. Lower is better.</p>${FAILURES.map(lostBars).join('')}
-<h2>Rescue: switched on once stuck</h2>${table('rescue', FAILURES)}
-<h2>Prevent: on from the start</h2><p>Time and losses count from the moment the fault ends.</p>${table('prevent', [...FAILURES, 'busy', 'short-surge', 'lock-no-retries'])}
-<h2>How it was measured</h2><p>${machine.cpu}, ${machine.logicalCores} logical cores, ${machine.memoryGB} GB memory, ${machine.os}, Node ${machine.node}. Measured ${machine.date}, ${machine.lanes} isolated copies at a time. Database query cost is a fixed wait, so capacity is set by configuration. One machine, no real network. Small numbers beside policy names are the tuned settings.</p>
+<h2>Rescue: switched on once stuck</h2><p>A dash means no run recovered within the 20 seconds watched.</p>${table('rescue', FAILURES)}
+<h2>Prevent: on from the start</h2><p>Losses count from the start of the fault. Recovery time counts from its end. For <em>busy</em> nothing breaks, so any loss beyond “No action” is harm done by the policy.</p>${table('prevent', [...FAILURES, 'busy', 'short-surge', 'lock-no-retries'])}
+<h2>Failures not used for tuning</h2><p>Written by an independent tester. In <em>hidden minority</em>, fast cached reads hide that every search fails.</p>${table('rescue', ['surge-both-flows', 'hidden-minority'], load('heldout'))}
+<h2>What each part of the controller is worth</h2>${table('rescue', FAILURES, runs, ['controller', ...ABLATIONS].map((p) => policies.find((x) => x.split(':')[0] === p)!))}
+<h2>Slow, or stuck?</h2><p>The policies that did not recover within 20 seconds, watched for 90 seconds. One run each.</p>${table('rescue', FAILURES, load('long'))}
+<h2>Cases expected to go badly</h2><p>The fault comes back, never ends, or the system is far smaller than the settings assume. Local overload control uses 0.5 here.</p>${table('rescue', UNFRIENDLY_CASES, load('unfriendly'), ['none', 'overload-control:0.5', 'controller'])}
+<h2>How it was measured</h2><p>${machine.cpu}, ${machine.logicalCores} logical cores, ${machine.memoryGB} GB memory, ${machine.os}, Node ${machine.node}. Measured ${machine.date}, ${machine.lanes} isolated copies at a time. Database query cost is a fixed wait, so capacity is set by configuration. One machine, no real network. Small numbers beside policy names are the tuned settings. ${rejected} attempts were invalid (a process killed by Windows, or the system not healthy before the fault) and were repeated; each is listed in results/raw/rejected.txt.</p>
 <div id="tip"></div><script>${js}</script></html>`);
 console.log('results/report.html written');

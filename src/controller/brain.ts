@@ -27,13 +27,14 @@ export interface Settings {
   latencyShare: number;    // mean latency above this share of the deadline means congestion
   calmMs: number;          // no refusals for this long ends the intervention
   maxDrainMs: number;
+  forgetMs: number;        // after this long without usable metrics, forget everything
   purge: boolean;          // false only in the ablation experiment
   ramp: boolean;           // false only in the ablation experiment
 }
 
 export const DEFAULTS: Omit<Settings, 'sloMs'> = {
   tickMs: 250, probeRate: 10, minRate: 2, badRatio: 0.5, goodRatio: 0.9, confirmTicks: 4, minSamples: 4,
-  growFast: 1.6, growSlow: 1.1, cut: 0.6, latencyShare: 0.5, calmMs: 2000, maxDrainMs: 10_000,
+  growFast: 1.6, growSlow: 1.1, cut: 0.6, latencyShare: 0.5, calmMs: 2000, maxDrainMs: 10_000, forgetMs: 2000,
   purge: true, ramp: true,
 };
 
@@ -41,7 +42,7 @@ export const DEFAULTS: Omit<Settings, 'sloMs'> = {
 export interface Observation { now: number; edge: EdgeFlowMetrics | null; queue: QueueMetrics | null }
 export interface Directive { rate: number | null; dropExpired: boolean }
 
-interface Delta { good: number; bad: number; shed: number; latencySumMs: number; inTime: number; late: number; age: number }
+interface Delta { good: number; bad: number; shed: number; latencySumMs: number; inTime: number; late: number; age: number; heard: number }
 const EDGE_COUNTERS = ['offered', 'shed', 'good', 'bad', 'latencySumMs'] as const;
 const usable = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0;
 
@@ -65,10 +66,11 @@ export class Brain {
 
   /** Returns null when it does not trust what it sees: nothing is renewed and the lease runs out. */
   step(o: Observation): Directive | null {
-    if (!this.trustworthy(o)) { 
+    // One lost reading is bridged by the counters. After a gap longer than a lease, every limit has
+    // expired and old conclusions are worthless: start again from nothing.
+    if (this.prev && o.now - this.prev.now > this.s.forgetMs) { this.prev = null; this.enter('WATCH', o.now, 'no metrics for too long'); }
+    if (!this.trustworthy(o)) {
       this.reason = 'metrics missing or impossible';
-      // One lost reading is bridged by the counters. After a long gap, start the evidence again.
-      if (this.prev && o.now - this.prev.now > this.s.tickMs * 8) { this.prev = null; this.recent = []; this.failing = 0; }
       return null;
     }
     const first = this.prev === null;
@@ -109,12 +111,12 @@ export class Brain {
     const same = q && pq && q.doneInTime >= pq.doneInTime && q.doneLate >= pq.doneLate;
     return {
       good: e.good - p.good, bad: e.bad - p.bad, shed: e.shed - p.shed, latencySumMs: e.latencySumMs - p.latencySumMs,
-      inTime: same ? q.doneInTime - pq.doneInTime : 0, late: same ? q.doneLate - pq.doneLate : 0, age: q ? q.oldestAgeMs : Infinity,
+      inTime: same ? q.doneInTime - pq.doneInTime : 0, late: same ? q.doneLate - pq.doneLate : 0, age: q ? q.oldestAgeMs : 0, heard: q ? 1 : 0,
     };
   }
 
   private total(ticks: number) {
-    const t = { good: 0, bad: 0, shed: 0, latencySumMs: 0, inTime: 0, late: 0, age: 0 };
+    const t = { good: 0, bad: 0, shed: 0, latencySumMs: 0, inTime: 0, late: 0, age: 0, heard: 0 };
     for (const d of this.recent.slice(-ticks)) for (const k of Object.keys(t) as (keyof Delta)[]) t[k] += d[k];
     const n = t.good + t.bad;
     return { ...t, minAge: Math.min(...this.recent.slice(-ticks).map((d) => d.age)), n, ratio: n ? t.good / n : NaN, meanMs: n ? t.latencySumMs / n : NaN };
@@ -126,8 +128,8 @@ export class Brain {
 
   /** The backend's own view must fit the edge's claim before healthy traffic is refused. */
   private backendAgrees(o: Observation): boolean {
-    if (!o.queue) return false;
     const t = this.total(4);
+    if (t.heard < 4) return false; // silence is not agreement
     // The minimum over the window: a busy queue has old work at moments, a stuck one all the time.
     return t.minAge > this.s.sloMs * 0.4 || t.late > t.inTime;
   }

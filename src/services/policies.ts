@@ -1,5 +1,5 @@
 // Admission policies. All run in the same place with the same information, so they compare fairly.
-import { SLO, type Flow } from '../lib/config.ts';
+import { DB, SLO, type Flow } from '../lib/config.ts';
 import { Leased } from '../lib/lease.ts';
 
 export interface Policy {
@@ -98,7 +98,7 @@ export class AdaptiveConcurrency implements Policy {
 class Controlled implements Policy {
   private limit = new Leased<number | null>(null);
   private bucket = new TokenBucket();
-  admit(now: number) { const r = this.limit.get(now); return r === null || this.bucket.take(r, now); }
+  admit(now: number) { const r = this.limit.get(); return r === null || this.bucket.take(r, now); }
   done() {}
   rate() { return this.limit.get(); }
   setRate(rate: number | null, leaseMs: number, epoch: number) {
@@ -109,13 +109,19 @@ class Controlled implements Policy {
 
 class Open implements Policy { admit() { return true; } done() {} }
 
-/** `name` or `name:value`, for example `static-concurrency:40`. */
+const SLOTS: Record<Flow, number> = { read: DB.readConcurrency, job: DB.jobConcurrency };
+const COST_MS: Record<Flow, number> = { read: DB.readCostMs, job: DB.jobCostMs };
+
+/**
+ * `name` or `name:value`. Static limits are sized per flow, from what the database can do for it:
+ * `static-concurrency:2` allows twice the database slots, `static-rate:0.8` allows 80% of capacity.
+ */
 export function makePolicy(spec: string, flow: Flow): Policy {
   const [name, arg] = spec.split(':');
   const v = Number(arg);
   switch (name) {
-    case 'static-concurrency': return new StaticConcurrency(v);
-    case 'static-rate': return new StaticRate(v);
+    case 'static-concurrency': return new StaticConcurrency(Math.round(v * SLOTS[flow]));
+    case 'static-rate': return new StaticRate((v * SLOTS[flow] * 1000) / COST_MS[flow]);
     case 'breaker': return new Breaker(v);
     case 'adaptive': return new AdaptiveConcurrency(SLO[flow] * v);
     case 'controller': return new Controlled();

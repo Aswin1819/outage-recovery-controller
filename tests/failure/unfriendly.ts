@@ -2,9 +2,13 @@
 // edge that lies about a cached flow. Needs the services and PostgreSQL.
 // OBSERVE_MS watches for longer than the usual 20 s. Any normal scenario name works too.
 //   LANES=3 node tests/failure/unfriendly.ts <case,..> <policy,..> [seed,..]
+//   npm run unfriendly     the published cases: saved in results/, and finished runs are not repeated
+import { UNFRIENDLY_CASES, UNFRIENDLY_POLICIES } from '../../experiments/plans.ts';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { UNFRIENDLY } from '../../src/harness/heldout.ts';
 import { startPostgres } from '../../src/harness/postgres.ts';
-import { runOne, save, type RunSpec } from '../../src/harness/run.ts';
+import { fileName, runValid, save, type RunSpec } from '../../src/harness/run.ts';
 import { SCENARIOS } from '../../src/harness/scenarios.ts';
 
 Object.assign(SCENARIOS, UNFRIENDLY);
@@ -17,17 +21,20 @@ const extra: Record<string, Partial<RunSpec>> = {
   'cached-healthy': { mode: 'prevent', sabotage: { kind: 'metrics', mode: 'edge-lies' } },
   'small-slow': { env: { READ_CONCURRENCY: '3', READ_COST_MS: '400' } },
 };
-const [cases = Object.keys(UNFRIENDLY).join(), policies = 'none,controller,overload-control:0.5', seeds = '1,2,3'] = process.argv.slice(2);
+const publish = process.argv[2] === 'publish';
+const [cases = UNFRIENDLY_CASES.join(), policies = UNFRIENDLY_POLICIES.join(), seeds = '1,2,3'] = process.argv.slice(publish ? 3 : 2);
 const plan = cases.split(',').flatMap((scenario) => policies.split(',').flatMap((policy) => seeds.split(',').map((seed) => (
   { scenario, policy, seed: Number(seed), mode: 'rescue' as const, 
   ...(process.env.OBSERVE_MS ? { scale: { observeMs: Number(process.env.OBSERVE_MS) } } : {}), ...extra[scenario] }))));
 
+const dir = publish ? join('results', 'raw', 'unfriendly') : join('.data', 'one');
+if (publish) plan.splice(0, plan.length, ...plan.filter((s) => !existsSync(join(dir, fileName(s)))));
 const stop = await startPostgres();
 await Promise.all(Array.from({ length: Number(process.env.LANES ?? 3) }, async (_, lane) => {
   for (let spec = plan.shift(); spec; spec = plan.shift()) {
     try {
-      const r = await runOne({ ...spec, lane }), v = r.verdict;
-      save('.data/one', r);
+      const r = await runValid({ ...spec, lane }, (why) => console.error(`repeating ${spec!.scenario}: ${why}`)), v = r.verdict;
+      save(dir, r);
       const second = 1000 / r.load.binMs, f = r.load.flows.read!;
       const shares = Array.from({ length: Math.floor(f.offered.length / second) }, (_, i) => {
         const sum = (x: number[]) => x.slice(i * second, (i + 1) * second).reduce((a, b) => a + b, 0);

@@ -1,6 +1,7 @@
-// Failures the controller was never tuned on. Written after its settings were fixed, to look for
-// places where it does not work. HELDOUT scenarios have a cause that is truly over; the ones in
-// UNFRIENDLY do not (or not when the harness thinks so) and are run by tests/failure/unfriendly.ts.
+// Failures the controller was never tuned on, written by an independent tester to look for places
+// where it does not work. The first controller version met them before its one revision (see
+// docs/design.md). HELDOUT scenarios have a cause that is truly over. The ones in UNFRIENDLY do not
+// (or not when the harness thinks so) and are run by tests/failure/unfriendly.ts.
 import pg from 'pg';
 import { laneDb, pgUrl } from '../lib/config.ts';
 import type { Scenario } from './scenarios.ts';

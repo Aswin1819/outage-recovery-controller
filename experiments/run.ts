@@ -1,6 +1,6 @@
 // node experiments/run.ts tune|compare|heldout|long [lanes] [maxMinutes]
 // Resumable: finished runs are skipped, so a long set can be split into several short holds.
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, statfsSync, writeFileSync } from 'node:fs';
 import { cpus, totalmem, release } from 'node:os';
 import { join } from 'node:path';
 import { startPostgres } from '../src/harness/postgres.ts';
@@ -24,11 +24,13 @@ writeFileSync(join('results', 'machine.json'), JSON.stringify({
   os: `${process.platform} ${release()}`, node: process.version, date: new Date().toISOString().slice(0, 10), lanes,
 }, null, 2));
 
+const diskLow = () => { const d = statfsSync('.'); return d.bavail * d.bsize < 6e9; };
+if (diskLow()) { console.log('stopped: less than 6 GB of free disk'); process.exit(2); }
 const stop = await startPostgres();
 let failed = 0;
 const rejects = join('results', 'raw', 'rejected.txt'); // every discarded run is recorded, with the reason
 await Promise.all(Array.from({ length: lanes }, async (_, lane) => {
-  for (let spec = todo.shift(); spec && Date.now() < stopAt; spec = todo.shift()) {
+  for (let spec = todo.shift(); spec && Date.now() < stopAt && !diskLow(); spec = todo.shift()) {
     try { save(dir, await runOne({ ...spec, lane })); } catch (e) {
       failed++;
       appendFileSync(rejects, `${stage} ${fileName(spec)}: ${(e as Error).message.split('\n')[0]}\n`);

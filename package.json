@@ -28,6 +28,7 @@
     "mutation": "node tests/mutation.mjs",
     "heldout": "node experiments/run.ts heldout",
     "long": "node experiments/run.ts long",
+    "unfriendly": "node tests/failure/unfriendly.ts publish",
     "report": "node experiments/analyse.ts && node experiments/report.ts"
   }
 }

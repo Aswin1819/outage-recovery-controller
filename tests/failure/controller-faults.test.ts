@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { startPostgres } from '../../src/harness/postgres.ts';
-import { runOne } from '../../src/harness/run.ts';
+import { runValid } from '../../src/harness/run.ts';
 
 let stop: () => Promise<void>;
 before(async () => { stop = await startPostgres(); });
@@ -10,12 +10,12 @@ after(async () => { await stop(); });
 
 const base = { scenario: 'retry-storm', policy: 'controller', mode: 'rescue' as const, seed: 11, scale: { warmMs: 4000, faultMs: 5000, stuckMs: 3000, observeMs: 18_000 } };
 
-test('controller faults', { timeout: 120_000 }, async (t) => {
+test('controller faults', { timeout: 300_000 }, async (t) => {
   const [killed, replaced, frozen, lying] = await Promise.all([
-    runOne({ ...base, lane: 0, sabotage: { kind: 'kill', afterMs: 1500 } }),
-    runOne({ ...base, lane: 1, sabotage: { kind: 'kill', afterMs: 1500, restartAfterMs: 1000 } }),
-    runOne({ ...base, scenario: 'busy', mode: 'prevent', lane: 2, sabotage: { kind: 'metrics', mode: 'frozen' } }),
-    runOne({ ...base, scenario: 'busy', mode: 'prevent', lane: 3, sabotage: { kind: 'metrics', mode: 'edge-lies' } }),
+    runValid({ ...base, lane: 0, sabotage: { kind: 'kill', afterMs: 1500 } }),
+    runValid({ ...base, lane: 1, sabotage: { kind: 'kill', afterMs: 1500, restartAfterMs: 1000 } }),
+    runValid({ ...base, scenario: 'busy', mode: 'prevent', lane: 2, sabotage: { kind: 'metrics', mode: 'frozen' } }),
+    runValid({ ...base, scenario: 'busy', mode: 'prevent', lane: 3, sabotage: { kind: 'metrics', mode: 'edge-lies' } }),
   ]);
   await t.test('killed while limiting: every limit is gone within 2.5 s', () => {
     assert.ok(killed!.limitGoneMs !== null && killed!.limitGoneMs <= 2500, `${killed!.limitGoneMs}`);

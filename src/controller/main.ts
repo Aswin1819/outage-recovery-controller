@@ -36,10 +36,11 @@ async function tick() {
     }
     if (!d) return;
     if (b.state === 'WATCH' && before === 'WATCH') return; // idle: send nothing at all
-    await Promise.all([
+    const replies = await Promise.all([
       send(edgePort, { flow, rate: d.rate, leaseMs: LEASE_MS, epoch }),
       send(backend[flow], { dropExpired: d.dropExpired, leaseMs: LEASE_MS, epoch }),
     ]);
+    if (replies.some((r) => r?.status === 409)) console.error('[controller] refused: a newer controller is active');
   }));
 }
 

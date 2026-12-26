@@ -14,7 +14,7 @@ A system can stay down after the fault that broke it has been removed. The fault
 4. It must do nothing when the system is only busy.
 5. If the controller dies or its metrics are wrong, the system must be no worse than without it.
 6. It must never discard work that someone may still want.
-7. Every policy gets the same load, the same seeds and a tuning pass of three values. All act at the edge except the retry budget, which belongs in the client and is applied there.
+7. Every policy gets the same load, the same seeds and a tuning pass of three values. Each acts where it is normally deployed: the retry budget in the client, static limits, breaker and adaptive limits at the edge, expired-work dropping inside the services, restart from outside, and the controller at the edge and in the services.
 
 ## Non-goals
 
@@ -131,4 +131,4 @@ Written down because they affect how far the results can be trusted.
 - **Controller revised once.** The first version recovered every scenario but overshot while readmitting to a cold cache, collapsed again, and took about 13 s. It now cuts to a share of what was actually answered, gives a cut time to work, forgets old limits after 3 s, halves the trickle if it still fails, and judges speed against the system's own idle speed. This was developed on the tuning seeds only (901, 902). The baselines are standard algorithms and had no such revision, only their three-value sweep.
 - **Adversarial testing changed the code.** An independent tester found that a lying edge could cut healthy cached traffic to 6%, because "the backend did no work" was read as agreement. Missing backend data also counted as agreement. Both now mean "do not act". The tester also found that two request streams shared one random generator, so equal seeds did not give equal arrivals, and that the restart baseline was given a slower detector than the controller. All fixed before the final measurements.
 - **Held-out failures.** The same tester wrote two failures the controller was not tuned on. The tester ran the first version on them before the revision above, so they are unseen by the *tuning*, but one revision item (forgetting old limits) was prompted by a related case.
-- **Invalid runs are discarded and logged.** In `rescue` mode a run counts only if the system was healthy before the fault and no process died by itself. Every discarded run is listed in `results/raw/rejected.txt`. The laptop was short of memory, which killed processes at random.
+- **Invalid runs are discarded and logged.** In `rescue` mode a run counts only if the system was healthy before the fault and no process died by itself. In every mode it counts only if the measuring process was never held up for more than a second, which would mean the laptop, not the policy, was being measured. Every discarded run is listed in `results/raw/rejected.txt`. The laptop was short of memory, which killed processes at random.

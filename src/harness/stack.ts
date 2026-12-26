@@ -1,6 +1,7 @@
 // Starts and stops one lane: real operating-system processes on their own ports and database.
 import { spawn, type ChildProcess } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { laneDb, pgUrl, ports } from '../lib/config.ts';
 import { request } from '../lib/http.ts';
@@ -17,6 +18,8 @@ export class Stack {
   env: Record<string, string> = {};
   /** Processes that died without being told to. Such a run is not a valid measurement. */
   readonly crashes: string[] = [];
+  controllerDied = false;
+  private stopped = false;
   db!: pg.Client;
   constructor(lane: number) { this.lane = lane; this.p = ports(lane); }
 
@@ -33,8 +36,9 @@ export class Stack {
   }
 
   start(part: Part) {
+    if (this.stopped) return; // a late timer must not leave a process behind after the run
     const file = part === 'controller' ? '../controller/main.ts' : `../services/${part}.ts`;
-    const child = spawn(process.execPath, [...SMALL_HEAP, new URL(file, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')], {
+    const child = spawn(process.execPath, [...SMALL_HEAP, fileURLToPath(new URL(file, import.meta.url))], {
       stdio: ['ignore', 'pipe', 'inherit'],
       env: {
         ...process.env, ...this.env, PORT: String(this.p[part]), PGDB: laneDb(this.lane),
@@ -44,7 +48,11 @@ export class Stack {
     });
     child.stdout!.on('data', (d) => this.onOutput(part, String(d)));
     child.once('exit', (code, signal) => {
-      if (this.procs.get(part) === child) this.crashes.push(`${part} exited by itself (${signal ?? code})`);
+      if (this.procs.get(part) === child) {
+        // The controller failing is a result, unless Windows killed the process (0xC0000409).
+        if (part === 'controller' && code !== 0xC0000409) this.controllerDied = true;
+        else this.crashes.push(`${part} exited by itself (${signal ?? code})`);
+      }
     });
     this.procs.set(part, child);
   }
@@ -73,6 +81,7 @@ export class Stack {
   }
 
   async stopAll() {
+    this.stopped = true;
     await Promise.all([...this.procs.keys()].map((p) => this.kill(p)));
     await this.db?.end().catch(() => {});
   }
