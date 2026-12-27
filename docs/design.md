@@ -46,7 +46,7 @@ flowchart LR
 
 Query cost is a fixed wait inside PostgreSQL (`pg_sleep`), and connections are limited, so capacity is set by configuration and not by the laptop's processor. This is the main simplification. It keeps repeated runs comparable.
 
-- Reads: 10 connections / 40 ms = 250 queries per second at most.
+- Reads: 10 connections / 40 ms = 250 queries per second at most. In practice about 205 to 225, judging by how fast `lock-no-retries` clears its backlog.
 - Jobs: 6 slots / 50 ms = 120 per second at most, less with claim and commit overhead.
 - `retry-storm`: 150 requests/s is 60% of capacity; with 4 attempts it can become 600/s, 240%.
 - `cold-cache`: 450/s with a warm cache costs about 40 queries/s; cold it needs up to 450/s, 180%.
@@ -96,8 +96,8 @@ stateDiagram-v2
 | Metrics frozen, missing, NaN, negative | nothing renewed; limits expire |
 | Edge wrongly reports failure | the backend disagrees; no action |
 | Edge **and** backend wrong in the same way | **not handled**: healthy traffic would be cut to the trickle until an operator stops the controller |
-| Fault never goes away | traffic held at the trickle, so requests that would have worked during a partial fault are lost |
-| Only a minority of requests in a flow are stuck | not noticed while more than half still succeed; it judges a flow as a whole |
+| Fault never goes away | traffic held at the trickle, so requests that would have worked during a partial fault are lost: 96% against 46% for doing nothing (measured) |
+| Only a minority of requests in a flow are stuck | not noticed while more than half still succeed; it judges a flow as a whole. If it does act, it cuts the healthy requests too, and can lose more than doing nothing (measured) |
 
 ## Experiment plan
 
@@ -124,6 +124,24 @@ Recovery = the first moment from which 95% of requests over 3 s get an answer in
 
 Hypothesis that may well be false: no single baseline setting recovers all three scenarios.
 
+### How they turned out
+
+Numbers from `results/summary.json`.
+
+| # | Outcome |
+|---|---|
+| T1 | **Met.** 15 of 15 runs stayed stuck; `lock-no-retries` recovered alone in 5 of 5 |
+| T2 | **Met.** 15 of 15 recovered. Medians 4.25 s, 9.25 s and 5.0 s; worst 9.5 s |
+| T3 | **Met.** Median lost 19.0%, 33.5% and 21.1%, against 100% for no action and 92.5%, 89.5% and 100% for full restart. The restart did not hold traffic back, which makes that half of the target easier than it sounds |
+| T4 | **Met** in the comparison: no relapse in 24 recoveries. In the harder cases added later it relapsed 4 times, all in the much smaller, slower system |
+| T5 | `busy`: **met**, no loss and no intervention. `short-surge`: **cannot be judged as written.** With no action, 2 of 3 runs got stuck. The controller never acted and lost nothing in its 3 runs, so the difference is luck, not merit |
+| T6 | **Met.** Checked by tests that kill and restart the controller in the middle of a recovery |
+| T7 | **Met.** Zero in all 554 runs, for every policy |
+
+The hypothesis was **false**. One setting of local overload control recovered all three, and both held-out failures, better than the controller did.
+
+No target covered the held-out failures. The controller recovered `surge-both-flows` (3 of 3) and failed `hidden-minority` (0 of 3).
+
 ## Changes after the first design
 
 Written down because they affect how far the results can be trusted.
@@ -131,4 +149,4 @@ Written down because they affect how far the results can be trusted.
 - **Controller revised once.** The first version recovered every scenario but overshot while readmitting to a cold cache, collapsed again, and took about 13 s. It now cuts to a share of what was actually answered, gives a cut time to work, forgets old limits after 3 s, halves the trickle if it still fails, and judges speed against the system's own idle speed. This was developed on the tuning seeds only (901, 902). The baselines are standard algorithms and had no such revision, only their three-value sweep.
 - **Adversarial testing changed the code.** An independent tester found that a lying edge could cut healthy cached traffic to 6%, because "the backend did no work" was read as agreement. Missing backend data also counted as agreement. Both now mean "do not act". The tester also found that two request streams shared one random generator, so equal seeds did not give equal arrivals, and that the restart baseline was given a slower detector than the controller. All fixed before the final measurements.
 - **Held-out failures.** The same tester wrote two failures the controller was not tuned on. The tester ran the first version on them before the revision above, so they are unseen by the *tuning*, but one revision item (forgetting old limits) was prompted by a related case.
-- **Invalid runs are discarded and logged.** In `rescue` mode a run counts only if the system was healthy before the fault and no process died by itself or failed to start. In every mode it counts only if the measuring process was never held up for more than 250 ms and never ran out of sockets, which would mean the laptop, not the policy, was being measured. The first limit was one second. It was tightened, before looking at the comparison as a whole, after two periods of memory shortage; every run from those periods was discarded and repeated, whatever its result. Every discarded run is listed in `results/raw/rejected.txt`. The laptop was short of memory, which killed processes at random.
+- **Invalid runs are discarded and logged.** In `rescue` mode a run counts only if the system was healthy before the fault and no process died by itself or failed to start. In every mode it counts only if the measuring process was never held up for more than 250 ms and never ran out of sockets, which would mean the laptop, not the policy, was being measured. The first limit was one second. It was tightened, before looking at the comparison as a whole, after two periods of memory shortage; every run from those periods was discarded and repeated, whatever its result. Every discarded run is listed in `results/raw/rejected.txt`, except those of the unfriendly cases, which were repeated without being written down. The laptop was short of memory, which killed processes at random.
