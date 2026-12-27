@@ -110,6 +110,8 @@ Baselines: no action, retry budget, static load shedding (by rate and by concurr
 
 Recovery = the first moment from which 95% of requests over 3 s get an answer in time, with no later 3 s below 90%, and at least 95% over the last 5 s. It is judged from the callers' side only.
 
+Recovery and requests lost are both counted for the *affected flow* only: reads or jobs, whichever the scenario breaks (`flow` in the scenario; reads where it breaks both). Mixing in the healthy flow would make every policy look better, by an amount that depends only on how much healthy traffic there is. The loss over all traffic is reported beside it.
+
 ## Targets, set before any measurement
 
 | # | Target |
@@ -132,7 +134,7 @@ Numbers from `results/summary.json`.
 |---|---|
 | T1 | **Met.** 15 of 15 runs stayed stuck; `lock-no-retries` recovered alone in 5 of 5 |
 | T2 | **Met.** 15 of 15 recovered. Medians 4.25 s, 9.25 s and 5.0 s; worst 9.5 s |
-| T3 | **Met.** Median lost 19.0%, 33.5% and 21.1%, against 100% for no action and 92.5%, 89.5% and 100% for full restart. The restart did not hold traffic back, which makes that half of the target easier than it sounds |
+| T3 | **Met.** Median lost, of the affected flow, 19.0%, 33.5% and 21.1%, against 100% for no action and 92.5%, 89.5% and 100% for full restart. The restart did not hold traffic back, which makes that half of the target easier than it sounds |
 | T4 | **Met** in the comparison: no relapse in 24 recoveries. In the harder cases added later it relapsed 4 times, all in the much smaller, slower system |
 | T5 | `busy`: **met**, no loss and no intervention. `short-surge`: **cannot be judged as written.** With no action, 2 of 3 runs got stuck. The controller never acted and lost nothing in its 3 runs, so the difference is luck, not merit |
 | T6 | **Met.** Checked by tests that kill and restart the controller in the middle of a recovery |

@@ -13,6 +13,11 @@
     "min": 0,
     "max": 0
    },
+   "lostOfAllTrafficPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
    "lostRequests": {
     "median": 0,
     "min": 0,
@@ -42,6 +47,11 @@
     "max": 0
    },
    "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostOfAllTrafficPercent": {
     "median": 0,
     "min": 0,
     "max": 0
@@ -79,6 +89,11 @@
     "min": 0,
     "max": 0
    },
+   "lostOfAllTrafficPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
    "lostRequests": {
     "median": 0,
     "min": 0,
@@ -108,6 +123,11 @@
     "max": 0
    },
    "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostOfAllTrafficPercent": {
     "median": 0,
     "min": 0,
     "max": 0
@@ -145,6 +165,11 @@
     "min": 0,
     "max": 0
    },
+   "lostOfAllTrafficPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
    "lostRequests": {
     "median": 0,
     "min": 0,
@@ -174,6 +199,11 @@
     "max": 0
    },
    "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostOfAllTrafficPercent": {
     "median": 0,
     "min": 0,
     "max": 0
@@ -211,6 +241,11 @@
     "min": 0,
     "max": 0
    },
+   "lostOfAllTrafficPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
    "lostRequests": {
     "median": 0,
     "min": 0,
@@ -240,6 +275,11 @@
     "max": 0
    },
    "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostOfAllTrafficPercent": {
     "median": 0,
     "min": 0,
     "max": 0
@@ -277,6 +317,11 @@
     "min": 0,
     "max": 0.1309390198279087
    },
+   "lostOfAllTrafficPercent": {
+    "median": 0.026065424214782862,
+    "min": 0.013210039630118242,
+    "max": 0.10419380046887694
+   },
    "lostRequests": {
     "median": 2,
     "min": 0,
@@ -309,6 +354,11 @@
     "median": 4.7886270108492335,
     "min": 3.9931869795609387,
     "max": 5.366759517177345
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 3.6598072414691374,
+    "min": 2.932628797886394,
+    "max": 4.001042616968586
    },
    "lostRequests": {
     "median": 256,
@@ -343,6 +393,11 @@
     "min": 75.23212627669452,
     "max": 80.18649815043156
    },
+   "lostOfAllTrafficPercent": {
+    "median": 76.56928397968944,
+    "min": 71.96891191709844,
+    "max": 76.83129655072673
+   },
    "lostRequests": {
     "median": 10405,
     "min": 9723,
@@ -376,6 +431,11 @@
     "min": 24.10244506344785,
     "max": 24.776510480887794
    },
+   "lostOfAllTrafficPercent": {
+    "median": 23.212090534384267,
+    "min": 23.056994818652853,
+    "max": 23.65884171020678
+   },
    "lostRequests": {
     "median": 3210,
     "min": 3115,
@@ -405,6 +465,11 @@
     "min": 98.48344165892912,
     "max": 98.89282217368381
    },
+   "lostOfAllTrafficPercent": {
+    "median": 94.29685775259401,
+    "min": 94.21169504071058,
+    "max": 94.94540458456866
+   },
    "lostRequests": {
     "median": 12814,
     "min": 12728,
@@ -433,6 +498,11 @@
     "median": 98.87775852978835,
     "min": 98.67447595561036,
     "max": 99.09470752089136
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 94.79644707623982,
+    "min": 94.22326882036943,
+    "max": 94.93094222286499
    },
    "lostRequests": {
     "median": 12807,
@@ -467,6 +537,11 @@
     "min": 13.070283600493218,
     "max": 16.8446301454658
    },
+   "lostOfAllTrafficPercent": {
+    "median": 13.413840480150407,
+    "min": 12.48068290529104,
+    "max": 16.113989637305703
+   },
    "lostRequests": {
     "median": 1855,
     "min": 1696,
@@ -495,6 +570,11 @@
     "median": 90.71326353844995,
     "min": 90.4053637484587,
     "max": 95.24914887031879
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 87.31650878588474,
+    "min": 86.48907204356465,
+    "max": 91.50259067357513
    },
    "lostRequests": {
     "median": 12044,
@@ -525,6 +605,11 @@
     "min": 90.14084507042253,
     "max": 91.64611590628853
    },
+   "lostOfAllTrafficPercent": {
+    "median": 87.74241302738713,
+    "min": 86.77417022199725,
+    "max": 87.7474427846052
+   },
    "lostRequests": {
     "median": 11892,
     "min": 11825,
@@ -553,6 +638,11 @@
     "median": 98.80997213225879,
     "min": 98.67688022284122,
     "max": 98.92108508014796
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 94.45875340348812,
+    "min": 94.39674315321984,
+    "max": 94.8658615951985
    },
    "lostRequests": {
     "median": 12836,
@@ -587,6 +677,11 @@
     "min": 13.300835654596101,
     "max": 14.107102508096709
    },
+   "lostOfAllTrafficPercent": {
+    "median": 12.7971153138568,
+    "min": 12.723908216136193,
+    "max": 13.544001735483402
+   },
    "lostRequests": {
     "median": 1739,
     "min": 1719,
@@ -615,6 +710,11 @@
     "median": 60.88933415536375,
     "min": 60.739709068399875,
     "max": 61.78353543722226
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 58.14261535065126,
+    "min": 58.10510732790526,
+    "max": 59.31737652758695
    },
    "lostRequests": {
     "median": 7901,
@@ -645,6 +745,11 @@
     "min": 96.78567456345235,
     "max": 97.8031831427931
    },
+   "lostOfAllTrafficPercent": {
+    "median": 93.35742374322457,
+    "min": 92.77185501066099,
+    "max": 93.56637357924083
+   },
    "lostRequests": {
     "median": 8784,
     "min": 8702,
@@ -673,6 +778,11 @@
     "median": 98.94678492239468,
     "min": 91.95247702308899,
     "max": 99.82398239823982
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 94.85598894675311,
+    "min": 87.96911859318035,
+    "max": 95.97111762243617
    },
    "lostRequests": {
     "median": 8925,
@@ -707,6 +817,11 @@
     "min": 37.60367630576104,
     "max": 59.33481152993348
    },
+   "lostOfAllTrafficPercent": {
+    "median": 47.88077370256843,
+    "min": 35.97469440274501,
+    "max": 56.88170900201934
+   },
    "lostRequests": {
     "median": 4530,
     "min": 3355,
@@ -740,6 +855,11 @@
     "min": 31.040487592511973,
     "max": 34.169416941694166
    },
+   "lostOfAllTrafficPercent": {
+    "median": 32.00729144327686,
+    "min": 29.84512348262871,
+    "max": 32.82951062255576
+   },
    "lostRequests": {
     "median": 2985,
     "min": 2850,
@@ -769,6 +889,11 @@
     "min": 99.8911623857205,
     "max": 100
    },
+   "lostOfAllTrafficPercent": {
+    "median": 95.86566053778297,
+    "min": 95.66802487668883,
+    "max": 96.07863862171018
+   },
    "lostRequests": {
     "median": 9020,
     "min": 8922,
@@ -797,6 +922,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 95.86566053778297,
+    "min": 95.66802487668883,
+    "max": 96.1490163248221
    },
    "lostRequests": {
     "median": 9020,
@@ -831,6 +961,11 @@
     "min": 9.1019955654102,
     "max": 10.297029702970297
    },
+   "lostOfAllTrafficPercent": {
+    "median": 9.55393523482736,
+    "min": 8.725688170900202,
+    "max": 9.893245957086993
+   },
    "lostRequests": {
     "median": 891,
     "min": 821,
@@ -859,6 +994,11 @@
     "median": 89.5339784228673,
     "min": 89.3069306930693,
     "max": 90.48419636852724
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 86.14483047300125,
+    "min": 86.08742004264393,
+    "max": 86.74672957323611
    },
    "lostRequests": {
     "median": 8108,
@@ -889,6 +1029,11 @@
     "min": 83.21507760532151,
     "max": 94.10521632743855
    },
+   "lostOfAllTrafficPercent": {
+    "median": 81.46714106320636,
+    "min": 79.90222127750026,
+    "max": 90.63965884861406
+   },
    "lostRequests": {
     "median": 7771,
     "min": 7462,
@@ -917,6 +1062,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 95.86566053778297,
+    "min": 95.66802487668883,
+    "max": 96.1490163248221
    },
    "lostRequests": {
     "median": 9020,
@@ -947,6 +1097,11 @@
     "min": 71.7051705170517,
     "max": 78.74401393121462
    },
+   "lostOfAllTrafficPercent": {
+    "median": 69.80484666523697,
+    "min": 68.89335165415918,
+    "max": 75.71159480954375
+   },
    "lostRequests": {
     "median": 6532,
     "min": 6510,
@@ -975,6 +1130,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 95.86566053778297,
+    "min": 95.66802487668883,
+    "max": 96.1490163248221
    },
    "lostRequests": {
     "median": 9020,
@@ -1009,6 +1169,11 @@
     "min": 51.280276816608996,
     "max": 61.61290322580645
    },
+   "lostOfAllTrafficPercent": {
+    "median": 51.266857376379235,
+    "min": 44.927243330638646,
+    "max": 54.54916360669115
+   },
    "lostRequests": {
     "median": 2509,
     "min": 2223,
@@ -1041,6 +1206,11 @@
     "median": 23.160322952710494,
     "min": 22.869645324735146,
     "max": 23.529411764705884
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 20.291026677445434,
+    "min": 20.290151205557827,
+    "max": 20.717781402936374
    },
    "lostRequests": {
     "median": 1004,
@@ -1075,6 +1245,11 @@
     "min": 23.78316032295271,
     "max": 24.91894395553497
    },
+   "lostOfAllTrafficPercent": {
+    "median": 21.454842664487128,
+    "min": 20.836701697655613,
+    "max": 21.941272430668846
+   },
    "lostRequests": {
     "median": 1050,
     "min": 1031,
@@ -1104,6 +1279,11 @@
     "min": 97.4163783160323,
     "max": 97.96201945345067
    },
+   "lostOfAllTrafficPercent": {
+    "median": 86.25611745513866,
+    "min": 85.34761519805983,
+    "max": 86.8205966489579
+   },
    "lostRequests": {
     "median": 4230,
     "min": 4223,
@@ -1132,6 +1312,11 @@
     "median": 99.86104678091709,
     "min": 99.30795847750865,
     "max": 99.86181483187471
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 87.92822185970637,
+    "min": 87.0048504446241,
+    "max": 88.59828361258684
    },
    "lostRequests": {
     "median": 4312,
@@ -1166,6 +1351,11 @@
     "min": 16.950713956701982,
     "max": 17.554786620530564
    },
+   "lostOfAllTrafficPercent": {
+    "median": 15.038823048630977,
+    "min": 15.028548123980423,
+    "max": 15.379951495553756
+   },
    "lostRequests": {
     "median": 737,
     "min": 736,
@@ -1195,6 +1385,11 @@
     "min": 94.3344081068632,
     "max": 94.81241315423807
    },
+   "lostOfAllTrafficPercent": {
+    "median": 83.78874388254486,
+    "min": 83.42764753435732,
+    "max": 84.3277482631794
+   },
    "lostRequests": {
     "median": 4096,
     "min": 4094,
@@ -1223,6 +1418,11 @@
     "median": 94.53287197231833,
     "min": 86.59603869184707,
     "max": 95.04400185270958
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 83.18512530315279,
+    "min": 77.3191663261136,
+    "max": 84.01305057096248
    },
    "lostRequests": {
     "median": 4098,
@@ -1257,6 +1457,11 @@
     "min": 57.20876585928489,
     "max": 75.58728696453247
    },
+   "lostOfAllTrafficPercent": {
+    "median": 57.50407830342578,
+    "min": 50.121261115602266,
+    "max": 67.06170821413977
+   },
    "lostRequests": {
     "median": 2820,
     "min": 2480,
@@ -1290,6 +1495,11 @@
     "min": 19.23076923076923,
     "max": 19.792387543252595
    },
+   "lostOfAllTrafficPercent": {
+    "median": 17.10848287112561,
+    "min": 17.06170821413976,
+    "max": 17.340339531123682
+   },
    "lostRequests": {
     "median": 839,
     "min": 835,
@@ -1318,6 +1528,11 @@
     "median": 99.55998147290413,
     "min": 87.61245674740485,
     "max": 99.74666052510364
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 87.663132137031,
+    "min": 76.75828617623282,
+    "max": 88.4961176951369
    },
    "lostRequests": {
     "median": 4299,
@@ -1348,6 +1563,11 @@
     "min": 100,
     "max": 100
    },
+   "lostOfAllTrafficPercent": {
+    "median": 88.57562408223201,
+    "min": 87.99762329174094,
+    "max": 89.11242603550295
+   },
    "lostRequests": {
     "median": 3007,
     "min": 2962,
@@ -1376,6 +1596,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 88.57562408223201,
+    "min": 87.99762329174094,
+    "max": 89.11242603550295
    },
    "lostRequests": {
     "median": 3007,
@@ -1410,6 +1635,11 @@
     "min": 10.0597609561753,
     "max": 12.462311557788945
    },
+   "lostOfAllTrafficPercent": {
+    "median": 10.748898678414099,
+    "min": 8.964497041420117,
+    "max": 11.025489033787794
+   },
    "lostRequests": {
     "median": 364,
     "min": 303,
@@ -1443,6 +1673,11 @@
     "min": 18.136604774535808,
     "max": 19.66499162479062
    },
+   "lostOfAllTrafficPercent": {
+    "median": 16.89349112426035,
+    "min": 16.064610866372988,
+    "max": 17.39774748073504
+   },
    "lostRequests": {
     "median": 571,
     "min": 547,
@@ -1472,6 +1707,11 @@
     "min": 96.45225464190982,
     "max": 97.31075697211155
    },
+   "lostOfAllTrafficPercent": {
+    "median": 85.92175459395376,
+    "min": 84.90790255496138,
+    "max": 86.71597633136095
+   },
    "lostRequests": {
     "median": 2909,
     "min": 2858,
@@ -1500,6 +1740,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 88.57562408223201,
+    "min": 87.99762329174094,
+    "max": 89.11242603550295
    },
    "lostRequests": {
     "median": 3007,
@@ -1534,6 +1779,11 @@
     "min": 2.0770519262981573,
     "max": 2.6560424966799467
    },
+   "lostOfAllTrafficPercent": {
+    "median": 2.2202486678507993,
+    "min": 1.8375815056313027,
+    "max": 2.3668639053254448
+   },
    "lostRequests": {
     "median": 75,
     "min": 62,
@@ -1567,6 +1817,11 @@
     "min": 62.63262599469496,
     "max": 93.46733668341709
    },
+   "lostOfAllTrafficPercent": {
+    "median": 82.76670574443142,
+    "min": 56.09397944199706,
+    "max": 83.40236686390531
+   },
    "lostRequests": {
     "median": 2790,
     "min": 1889,
@@ -1595,6 +1850,11 @@
     "median": 91.99867197875166,
     "min": 90.61671087533156,
     "max": 96.04256734286665
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 82.24852071005917,
+    "min": 80.88105726872247,
+    "max": 86.14564831261102
    },
    "lostRequests": {
     "median": 2771,
@@ -1625,6 +1885,11 @@
     "min": 100,
     "max": 100
    },
+   "lostOfAllTrafficPercent": {
+    "median": 88.57562408223201,
+    "min": 87.99762329174094,
+    "max": 89.11242603550295
+   },
    "lostRequests": {
     "median": 3007,
     "min": 2962,
@@ -1654,6 +1919,11 @@
     "min": 99.76790450928382,
     "max": 100
    },
+   "lostOfAllTrafficPercent": {
+    "median": 88.47065797273265,
+    "min": 87.99762329174094,
+    "max": 89.02366863905326
+   },
    "lostRequests": {
     "median": 3001,
     "min": 2962,
@@ -1682,6 +1952,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 88.57562408223201,
+    "min": 87.99762329174094,
+    "max": 89.11242603550295
    },
    "lostRequests": {
     "median": 3007,
@@ -1716,6 +1991,11 @@
     "min": 0,
     "max": 24.283027738598964
    },
+   "lostOfAllTrafficPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 20.8813422276127
+   },
    "lostRequests": {
     "median": 0,
     "min": 0,
@@ -1745,6 +2025,11 @@
     "max": 0
    },
    "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostOfAllTrafficPercent": {
     "median": 0,
     "min": 0,
     "max": 0
@@ -1782,6 +2067,11 @@
     "min": 0,
     "max": 80.21641966596096
    },
+   "lostOfAllTrafficPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 69.4642493379507
+   },
    "lostRequests": {
     "median": 0,
     "min": 0,
@@ -1814,6 +2104,11 @@
     "median": 74.20411985018727,
     "min": 0,
     "max": 80.78099270759822
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 64.68067741277291,
+    "min": 0,
+    "max": 69.95314728050519
    },
    "lostRequests": {
     "median": 3170,
@@ -1848,6 +2143,11 @@
     "min": 1.0343206393982134,
     "max": 1.6151685393258426
    },
+   "lostOfAllTrafficPercent": {
+    "median": 1.1611326135669175,
+    "min": 0.8894279361228996,
+    "max": 1.4078759436849664
+   },
    "lostRequests": {
     "median": 57,
     "min": 44,
@@ -1880,6 +2180,11 @@
     "median": 0,
     "min": 0,
     "max": 40.168539325842694
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 35.360130585594774
    },
    "lostRequests": {
     "median": 0,
@@ -1914,6 +2219,11 @@
     "min": 0,
     "max": 6.469066102093625
    },
+   "lostOfAllTrafficPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 5.764921572621717
+   },
    "lostRequests": {
     "median": 0,
     "min": 0,
@@ -1946,6 +2256,11 @@
     "median": 5.951540813926135,
     "min": 5.2434456928838955,
     "max": 14.668547249647391
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 5.153799144428605,
+    "min": 4.570495817180165,
+    "max": 12.613705275924803
    },
    "lostRequests": {
     "median": 253,
@@ -1980,6 +2295,11 @@
     "min": 1.006554307116105,
     "max": 1.2929007992477668
    },
+   "lostOfAllTrafficPercent": {
+    "median": 0.9166836422896729,
+    "min": 0.8773719649051159,
+    "max": 1.1117849201536245
+   },
    "lostRequests": {
     "median": 45,
     "min": 43,
@@ -2012,6 +2332,11 @@
     "median": 5.195110484250118,
     "min": 5.149812734082397,
     "max": 5.528111032698189
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 4.488879820444803,
+    "min": 4.467353951890029,
+    "max": 4.787125687512727
    },
    "lostRequests": {
     "median": 221,
@@ -2046,6 +2371,11 @@
     "min": 24.23515296940612,
     "max": 26.091954022988507
    },
+   "lostOfAllTrafficPercent": {
+    "median": 10.93279839518556,
+    "min": 10.22008601062484,
+    "max": 11.149312377210219
+   },
    "lostRequests": {
     "median": 436,
     "min": 404,
@@ -2079,6 +2409,11 @@
     "min": 30.95380923815237,
     "max": 31.941176470588236
    },
+   "lostOfAllTrafficPercent": {
+    "median": 13.359528487229866,
+    "min": 13.053377181887171,
+    "max": 13.615847542627879
+   },
    "lostRequests": {
     "median": 543,
     "min": 516,
@@ -2108,6 +2443,11 @@
     "min": 93.22135572885423,
     "max": 94.59770114942529
    },
+   "lostOfAllTrafficPercent": {
+    "median": 40.27081243731193,
+    "min": 39.311915001264865,
+    "max": 40.422396856581535
+   },
    "lostRequests": {
     "median": 1606,
     "min": 1554,
@@ -2136,6 +2476,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 42.62788365095286,
+    "min": 42.17050341512775,
+    "max": 42.73084479371316
    },
    "lostRequests": {
     "median": 1700,
@@ -2170,6 +2515,11 @@
     "min": 17.156568686262748,
     "max": 19.195402298850574
    },
+   "lostOfAllTrafficPercent": {
+    "median": 7.923771313941829,
+    "min": 7.235011383759171,
+    "max": 8.202357563850693
+   },
    "lostRequests": {
     "median": 316,
     "min": 286,
@@ -2199,6 +2549,11 @@
     "min": 100,
     "max": 100
    },
+   "lostOfAllTrafficPercent": {
+    "median": 43.916013154566144,
+    "min": 43.881644934804406,
+    "max": 44.47445972495089
+   },
    "lostRequests": {
     "median": 1700,
     "min": 1667,
@@ -2227,6 +2582,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 44.42534381139489,
+    "min": 43.85656970912738,
+    "max": 45.56033392360233
    },
    "lostRequests": {
     "median": 1700,
@@ -2261,6 +2621,11 @@
     "min": 34.07318536292741,
     "max": 40.05882352941177
    },
+   "lostOfAllTrafficPercent": {
+    "median": 15.225933202357567,
+    "min": 14.36883379711611,
+    "max": 17.07622868605817
+   },
    "lostRequests": {
     "median": 620,
     "min": 568,
@@ -2294,6 +2659,11 @@
     "min": 17.456508698260347,
     "max": 20.11764705882353
    },
+   "lostOfAllTrafficPercent": {
+    "median": 8.32514734774067,
+    "min": 7.361497596761957,
+    "max": 8.575727181544634
+   },
    "lostRequests": {
     "median": 339,
     "min": 291,
@@ -2322,6 +2692,11 @@
     "median": 88.94117647058823,
     "min": 86.02279544091182,
     "max": 90.11494252873563
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 37.91374122367102,
+    "min": 36.27624588919808,
+    "max": 38.506876227897834
    },
    "lostRequests": {
     "median": 1512,
@@ -2356,6 +2731,11 @@
     "min": 76.71821305841924,
     "max": 100
    },
+   "lostOfAllTrafficPercent": {
+    "median": 42.721979621542935,
+    "min": 32.35507246376812,
+    "max": 43.655755792570794
+   },
    "lostRequests": {
     "median": 1187,
     "min": 893,
@@ -2384,6 +2764,11 @@
     "median": 99.24178601516428,
     "min": 98.62542955326461,
     "max": 99.3338884263114
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 42.39446870451238,
+    "min": 41.594202898550726,
+    "max": 43.324751746965795
    },
    "lostRequests": {
     "median": 1178,
@@ -2418,6 +2803,11 @@
     "min": 14.607679465776293,
     "max": 15.97938144329897
    },
+   "lostOfAllTrafficPercent": {
+    "median": 6.620080912100034,
+    "min": 6.2233285917496435,
+    "max": 6.739130434782615
+   },
    "lostRequests": {
     "median": 180,
     "min": 175,
@@ -2451,6 +2841,11 @@
     "min": 19.931856899488928,
     "max": 22.33676975945017
    },
+   "lostOfAllTrafficPercent": {
+    "median": 9.194556822361166,
+    "min": 8.515283842794762,
+    "max": 9.637681159420286
+   },
    "lostRequests": {
     "median": 250,
     "min": 234,
@@ -2480,6 +2875,11 @@
     "min": 90.09159034138219,
     "max": 92.33390119250426
    },
+   "lostOfAllTrafficPercent": {
+    "median": 39.20289855072464,
+    "min": 38.69565217391304,
+    "max": 39.75726369988967
+   },
    "lostRequests": {
     "median": 1082,
     "min": 1068,
@@ -2508,6 +2908,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 42.721979621542935,
+    "min": 42.173913043478265,
+    "max": 43.655755792570794
    },
    "lostRequests": {
     "median": 1187,
@@ -2542,6 +2947,11 @@
     "min": 5.676126878130217,
     "max": 7.8348778433024435
    },
+   "lostOfAllTrafficPercent": {
+    "median": 2.9839883551673996,
+    "min": 2.4182076813655806,
+    "max": 3.4203751379183522
+   },
    "lostRequests": {
     "median": 82,
     "min": 68,
@@ -2570,6 +2980,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 43.949981610886354,
+    "min": 43.07971014492754,
+    "max": 45.21739130434783
    },
    "lostRequests": {
     "median": 1187,
@@ -2600,6 +3015,11 @@
     "min": 100,
     "max": 100
    },
+   "lostOfAllTrafficPercent": {
+    "median": 44.20742920191246,
+    "min": 43.586956521739125,
+    "max": 44.927536231884055
+   },
    "lostRequests": {
     "median": 1187,
     "min": 1164,
@@ -2628,6 +3048,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 42.721979621542935,
+    "min": 42.173913043478265,
+    "max": 43.655755792570794
    },
    "lostRequests": {
     "median": 1187,
@@ -2662,6 +3087,11 @@
     "min": 61.42611683848797,
     "max": 69.75568660488626
    },
+   "lostOfAllTrafficPercent": {
+    "median": 28.639010189228532,
+    "min": 25.90579710144928,
+    "max": 30.45237219566017
+   },
    "lostRequests": {
     "median": 787,
     "min": 715,
@@ -2690,6 +3120,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 42.721979621542935,
+    "min": 42.173913043478265,
+    "max": 43.655755792570794
    },
    "lostRequests": {
     "median": 1187,
@@ -2722,6 +3157,11 @@
     "min": 21.891841665118008,
     "max": 24.449506454062263
    },
+   "lostOfAllTrafficPercent": {
+    "median": 22.39227475630865,
+    "min": 21.090323158177426,
+    "max": 23.585423915033875
+   },
    "lostRequests": {
     "median": 2458,
     "min": 2356,
@@ -2750,6 +3190,11 @@
     "median": 23.056578823084916,
     "min": 16.957814532614755,
     "max": 23.18716780561883
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 22.237405484194227,
+    "min": 16.336943872527076,
+    "max": 22.36769822376854
    },
    "lostRequests": {
     "median": 2441,
@@ -2780,6 +3225,11 @@
     "min": 16.43746515517562,
     "max": 17.482915717539864
    },
+   "lostOfAllTrafficPercent": {
+    "median": 16.288603443563822,
+    "min": 15.835645868767346,
+    "max": 16.86504303241164
+   },
    "lostRequests": {
     "median": 1788,
     "min": 1769,
@@ -2808,6 +3258,11 @@
     "median": 17.896301802638916,
     "min": 17.67274107820805,
     "max": 18.24879569283083
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 17.24107062930803,
+    "min": 17.048159677714704,
+    "max": 17.600437277944792
    },
    "lostRequests": {
     "median": 1926,
@@ -2842,6 +3297,11 @@
     "min": 2.9186738452819494,
     "max": 3.7725329864337485
    },
+   "lostOfAllTrafficPercent": {
+    "median": 3.0122688152353083,
+    "min": 2.8149767696091788,
+    "max": 3.6344105272580807
+   },
    "lostRequests": {
     "median": 329,
     "min": 309,
@@ -2871,6 +3331,11 @@
     "min": 16.957814532614755,
     "max": 17.957479119210326
    },
+   "lostOfAllTrafficPercent": {
+    "median": 16.698551516807868,
+    "min": 16.336943872527076,
+    "max": 17.322834645669293
+   },
    "lostRequests": {
     "median": 1833,
     "min": 1825,
@@ -2899,6 +3364,11 @@
     "median": 17.342023236044206,
     "min": 16.590736522399393,
     "max": 17.747630551942017
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 16.734991345540674,
+    "min": 16.004394799487276,
+    "max": 17.097842628233817
    },
    "lostRequests": {
     "median": 1836,
@@ -2933,6 +3403,11 @@
     "min": 11.522021929009478,
     "max": 18.470007593014426
    },
+   "lostOfAllTrafficPercent": {
+    "median": 11.487656008016767,
+    "min": 11.100170083251271,
+    "max": 17.81724958798755
+   },
    "lostRequests": {
     "median": 1261,
     "min": 1240,
@@ -2966,6 +3441,11 @@
     "min": 45.1591574572589,
     "max": 46.2181750603977
    },
+   "lostOfAllTrafficPercent": {
+    "median": 44.30507233107489,
+    "min": 43.55470529288512,
+    "max": 44.52600483394503
+   },
    "lostRequests": {
     "median": 4839,
     "min": 4781,
@@ -2995,6 +3475,11 @@
     "min": 72.8454821564161,
     "max": 74.19476716728063
    },
+   "lostOfAllTrafficPercent": {
+    "median": 70.43236952824276,
+    "min": 70.27101263504852,
+    "max": 71.55871367404573
+   },
    "lostRequests": {
     "median": 7855,
     "min": 7675,
@@ -3020,6 +3505,11 @@
    "recovered": 0,
    "recoverSeconds": null,
    "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostOfAllTrafficPercent": {
     "median": 100,
     "min": 100,
     "max": 100
@@ -3057,6 +3547,11 @@
     "min": 18.037357122943963,
     "max": 20.431010355443604
    },
+   "lostOfAllTrafficPercent": {
+    "median": 19.881656804733726,
+    "min": 18.924773532886963,
+    "max": 21.010061156046554
+   },
    "lostRequests": {
     "median": 720,
     "min": 647,
@@ -3086,6 +3581,11 @@
     "min": 97.90911625313633,
     "max": 98.32729300250907
    },
+   "lostOfAllTrafficPercent": {
+    "median": 96.66666666666667,
+    "min": 96.45529736116582,
+    "max": 97.11974748471098
+   },
    "lostRequests": {
     "median": 3512,
     "min": 3512,
@@ -3111,6 +3611,11 @@
    "recovered": 0,
    "recoverSeconds": null,
    "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostOfAllTrafficPercent": {
     "median": 100,
     "min": 100,
     "max": 100
@@ -3148,6 +3653,11 @@
     "min": 2.313911346529133,
     "max": 2.714805485586342
    },
+   "lostOfAllTrafficPercent": {
+    "median": 3.7613233556518355,
+    "min": 3.668639053254441,
+    "max": 4.162556717301246
+   },
    "lostRequests": {
     "median": 90,
     "min": 83,
@@ -3175,6 +3685,11 @@
    "lostPercent": {
     "median": 99.33091720100363,
     "min": 97.17324377274,
+    "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 99.52737298148877,
+    "min": 98.00749654764253,
     "max": 100
    },
    "lostRequests": {
@@ -3206,6 +3721,11 @@
     "min": 94.31279620853081,
     "max": 99.30303875104545
    },
+   "lostOfAllTrafficPercent": {
+    "median": 98.59932925626357,
+    "min": 95.98267034265459,
+    "max": 99.5069033530572
+   },
    "lostRequests": {
     "median": 3502,
     "min": 3383,
@@ -3231,6 +3751,11 @@
    "recovered": 0,
    "recoverSeconds": null,
    "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostOfAllTrafficPercent": {
     "median": 100,
     "min": 100,
     "max": 100
@@ -3264,6 +3789,11 @@
     "min": 100,
     "max": 100
    },
+   "lostOfAllTrafficPercent": {
+    "median": 90.23668639053255,
+    "min": 89.44565002959163,
+    "max": 93.63922804253644
+   },
    "lostRequests": {
     "median": 3587,
     "min": 3573,
@@ -3289,6 +3819,11 @@
    "recovered": 0,
    "recoverSeconds": null,
    "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostOfAllTrafficPercent": {
     "median": 100,
     "min": 100,
     "max": 100
@@ -3328,6 +3863,11 @@
     "min": 38.7221130648892,
     "max": 38.7221130648892
    },
+   "lostOfAllTrafficPercent": {
+    "median": 37.07964180241974,
+    "min": 37.07964180241974,
+    "max": 37.07964180241974
+   },
    "lostRequests": {
     "median": 15569,
     "min": 15569,
@@ -3357,6 +3897,11 @@
     "min": 100,
     "max": 100
    },
+   "lostOfAllTrafficPercent": {
+    "median": 95.77022006287511,
+    "min": 95.77022006287511,
+    "max": 95.77022006287511
+   },
    "lostRequests": {
     "median": 40207,
     "min": 40207,
@@ -3385,6 +3930,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 95.9154996665714,
+    "min": 95.9154996665714,
+    "max": 95.9154996665714
    },
    "lostRequests": {
     "median": 40207,
@@ -3419,6 +3969,11 @@
     "min": 15.522172755987762,
     "max": 15.522172755987762
    },
+   "lostOfAllTrafficPercent": {
+    "median": 14.863770601124127,
+    "min": 14.863770601124127,
+    "max": 14.863770601124127
+   },
    "lostRequests": {
     "median": 6241,
     "min": 6241,
@@ -3447,6 +4002,11 @@
     "median": 86.04720571044842,
     "min": 86.04720571044842,
     "max": 86.04720571044842
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 82.3973516242736,
+    "min": 82.3973516242736,
+    "max": 82.3973516242736
    },
    "lostRequests": {
     "median": 34597,
@@ -3481,6 +4041,11 @@
     "min": 28.593831677992682,
     "max": 28.593831677992682
    },
+   "lostOfAllTrafficPercent": {
+    "median": 25.2372791985236,
+    "min": 25.2372791985236,
+    "max": 25.2372791985236
+   },
    "lostRequests": {
     "median": 3829,
     "min": 3829,
@@ -3509,6 +4074,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 88.26127076192986,
+    "min": 88.26127076192986,
+    "max": 88.26127076192986
    },
    "lostRequests": {
     "median": 13391,
@@ -3543,6 +4113,11 @@
     "min": 78.82906429691585,
     "max": 78.82906429691585
    },
+   "lostOfAllTrafficPercent": {
+    "median": 69.57553387819668,
+    "min": 69.57553387819668,
+    "max": 69.57553387819668
+   },
    "lostRequests": {
     "median": 10556,
     "min": 10556,
@@ -3576,6 +4151,11 @@
     "min": 24.65088492270928,
     "max": 24.65088492270928
    },
+   "lostOfAllTrafficPercent": {
+    "median": 21.75718428684419,
+    "min": 21.75718428684419,
+    "max": 21.75718428684419
+   },
    "lostRequests": {
     "median": 3301,
     "min": 3301,
@@ -3604,6 +4184,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 88.26127076192986,
+    "min": 88.26127076192986,
+    "max": 88.26127076192986
    },
    "lostRequests": {
     "median": 13391,
@@ -3638,6 +4223,11 @@
     "min": 25.055886736214607,
     "max": 25.055886736214607
    },
+   "lostOfAllTrafficPercent": {
+    "median": 10.719693950745201,
+    "min": 10.719693950745201,
+    "max": 10.719693950745201
+   },
    "lostRequests": {
     "median": 1345,
     "min": 1345,
@@ -3667,6 +4257,11 @@
     "min": 100,
     "max": 100
    },
+   "lostOfAllTrafficPercent": {
+    "median": 42.78313541085519,
+    "min": 42.78313541085519,
+    "max": 42.78313541085519
+   },
    "lostRequests": {
     "median": 5368,
     "min": 5368,
@@ -3695,6 +4290,11 @@
     "median": 43.200447093889714,
     "min": 43.200447093889714,
     "max": 43.200447093889714
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 22.818203554634575,
+    "min": 22.818203554634575,
+    "max": 22.818203554634575
    },
    "lostRequests": {
     "median": 2319,
@@ -3729,6 +4329,11 @@
     "min": 15.387481371087928,
     "max": 15.387481371087928
    },
+   "lostOfAllTrafficPercent": {
+    "median": 6.583246991312663,
+    "min": 6.583246991312663,
+    "max": 6.583246991312663
+   },
    "lostRequests": {
     "median": 826,
     "min": 826,
@@ -3757,6 +4362,11 @@
     "median": 98.32339791356185,
     "min": 98.32339791356185,
     "max": 98.32339791356185
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 42.065832469913126,
+    "min": 42.065832469913126,
+    "max": 42.065832469913126
    },
    "lostRequests": {
     "median": 5278,
@@ -3789,6 +4399,11 @@
     "min": 55.300472653612424,
     "max": 62.56631299734748
    },
+   "lostOfAllTrafficPercent": {
+    "median": 55.41850220264317,
+    "min": 48.66310160427807,
+    "max": 55.710059171597635
+   },
    "lostRequests": {
     "median": 1883,
     "min": 1638,
@@ -3817,6 +4432,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 88.57562408223201,
+    "min": 87.99762329174094,
+    "max": 89.11242603550295
    },
    "lostRequests": {
     "median": 3012,
@@ -3847,6 +4467,11 @@
     "min": 38.048615800135046,
     "max": 39.243027888446214
    },
+   "lostOfAllTrafficPercent": {
+    "median": 34.24375917767988,
+    "min": 33.48187759952466,
+    "max": 34.97041420118343
+   },
    "lostRequests": {
     "median": 1166,
     "min": 1127,
@@ -3875,6 +4500,11 @@
     "median": 96.37377963737796,
     "min": 96.13878007834359,
     "max": 96.5564738292011
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 86.68012108980827,
+    "min": 86.50475713570356,
+    "max": 87.27589641434264
    },
    "lostRequests": {
     "median": 3455,
@@ -3905,6 +4535,11 @@
     "min": 45.91352859135286,
     "max": 46.83827644096251
    },
+   "lostOfAllTrafficPercent": {
+    "median": 41.633466135458164,
+    "min": 41.211817726589885,
+    "max": 42.230070635721496
+   },
    "lostRequests": {
     "median": 1672,
     "min": 1646,
@@ -3933,6 +4568,11 @@
     "median": 98.88080581980974,
     "min": 98.74476987447699,
     "max": 99.11845730027548
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 89.15237134207871,
+    "min": 88.6329494241362,
+    "max": 89.59163346613546
    },
    "lostRequests": {
     "median": 3540,
@@ -3967,6 +4607,11 @@
     "min": 48.00796812749004,
     "max": 54.244031830238725
    },
+   "lostOfAllTrafficPercent": {
+    "median": 42.781065088757394,
+    "min": 42.72133095662507,
+    "max": 48.04698972099853
+   },
    "lostRequests": {
     "median": 1446,
     "min": 1438,
@@ -3994,6 +4639,11 @@
    "lostPercent": {
     "median": 100,
     "min": 100,
+    "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 100,
+    "min": 88.57562408223201,
     "max": 100
    },
    "lostRequests": {
@@ -4029,6 +4679,11 @@
     "min": 12.084993359893758,
     "max": 12.559081701553005
    },
+   "lostOfAllTrafficPercent": {
+    "median": 10.778267254038177,
+    "min": 10.769230769230765,
+    "max": 11.051693404634577
+   },
    "lostRequests": {
     "median": 367,
     "min": 364,
@@ -4062,6 +4717,11 @@
     "min": 5.660377358490566,
     "max": 32.89473684210526
    },
+   "lostOfAllTrafficPercent": {
+    "median": 2.819956616052066,
+    "min": 0.7125890736342066,
+    "max": 5.376344086021501
+   },
    "lostRequests": {
     "median": 13,
     "min": 3,
@@ -4090,6 +4750,11 @@
     "median": 100,
     "min": 100,
     "max": 100
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 12.589073634204272,
+    "min": 12.364425162689807,
+    "max": 16.344086021505376
    },
    "lostRequests": {
     "median": 57,
@@ -4123,6 +4788,11 @@
     "median": 11.320754716981131,
     "min": 7.017543859649122,
     "max": 17.105263157894736
+   },
+   "lostOfAllTrafficPercent": {
+    "median": 1.4251781472684133,
+    "min": 0.8676789587852451,
+    "max": 2.7956989247311825
    },
    "lostRequests": {
     "median": 6,

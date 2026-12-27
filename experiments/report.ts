@@ -81,18 +81,18 @@ function lostBars(scenario: string): string {
 }
 
 function table(mode: string, scenarios: string[], from: RunResult[] = runs, order: string[] = ORDER): string {
-  return `<div class="scroll"><table><thead><tr><th>Scenario</th><th>Policy</th><th>Recovered</th><th>Seconds to recover, median (range)</th><th>Requests lost, median (range)</th><th>Relapses</th><th>Other flow answered</th></tr></thead><tbody>${
+  return `<div class="scroll"><table><thead><tr><th>Scenario</th><th>Policy</th><th>Recovered</th><th>Seconds to recover, median (range)</th><th>Affected requests lost, median (range)</th><th>All requests lost, median</th><th>Relapses</th><th>Other flow answered</th></tr></thead><tbody>${
     scenarios.flatMap((sc) => order.map((p) => {
       const rs = pick(sc, mode, p, from);
       if (!rs.length) return '';
       const s = summarise(rs), t = s.recoverSeconds, l = s.lostPercent!;
-      return `<tr${isOurs(p) ? ' class="us"' : ''}><td>${TITLE[sc] ?? sc}</td><td>${name(p)}${p.includes(':') ? ` <small>${p.split(':')[1]}</small>` : ''}</td><td>${s.recovered}/${s.runs}</td><td>${t ? `${t.median.toFixed(2)} (${t.min.toFixed(2)}–${t.max.toFixed(2)})` : '–'}</td><td>${one(l.median)}% (${one(l.min)}–${one(l.max)})</td><td>${s.relapses}</td><td>${one(s.otherFlowPercent!.median)}%</td></tr>`;
+      return `<tr${isOurs(p) ? ' class="us"' : ''}><td>${TITLE[sc] ?? sc}</td><td>${name(p)}${p.includes(':') ? ` <small>${p.split(':')[1]}</small>` : ''}</td><td>${s.recovered}/${s.runs}</td><td>${t ? `${t.median.toFixed(2)} (${t.min.toFixed(2)}–${t.max.toFixed(2)})` : '–'}</td><td>${one(l.median)}% (${one(l.min)}–${one(l.max)})</td><td>${one(s.lostOfAllTrafficPercent!.median)}%</td><td>${s.relapses}</td><td>${one(s.otherFlowPercent!.median)}%</td></tr>`;
     })).join('')}</tbody></table></div>`;
 }
 
 const css = `:root{color-scheme:light;--bg:#fff;--ink:#191919;--soft:#666;--grid:#e6e6e6;--fault:#f3f3f3;--s1:#257de0;--s2:#f47230;--s3:#00b894;--other:#b5b5b5}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--soft:#9c9c9c;--grid:#333;--fault:#262626;--s1:#338ced;--s2:#e76624;--s3:#00a888;--other:#6b6b6b}}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{line-height:1.2}h2{margin-top:48px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;max-width:820px;margin:0 auto;padding:32px 16px 64px}h1{line-height:1.2}h2{margin-top:48px}
 figure{margin:20px 0}figcaption{font-weight:600;margin-bottom:4px}svg{width:100%;height:auto;display:block}svg text{fill:var(--soft);font-size:12px}svg .val{fill:var(--ink)}
 polyline{fill:none;stroke-width:2;stroke-linejoin:round}polyline.s1{stroke:var(--s1)}polyline.s2{stroke:var(--s2)}polyline.s3{stroke:var(--s3)}.bar.s1{fill:var(--s1)}.bar.other{fill:var(--other)}
 .grid{stroke:var(--grid)}.fault{fill:var(--fault)}.on,.cross{stroke:var(--soft);stroke-dasharray:3 3}.range{stroke:var(--ink);stroke-width:1.5}
@@ -109,10 +109,11 @@ const extra = readFileSync('experiments/report-notes.html', 'utf8');
 writeFileSync('results/report.html', `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Outage recovery controller: results</title><style>${css}</style>
 <h1>Recovering a system that stays down after the fault is gone</h1>
 ${extra}
-<h2>What callers saw</h2><p>Share of requests answered in time, second by second. Median of ${pick('retry-storm', 'rescue', 'none').length} runs. The fault is fully removed at the end of the grey band; policies are switched on four seconds later. An answer is credited to the moment the caller first asked, so a line can start to rise just before the switch-on: those callers were still retrying when help came.</p>
+<p><strong>“Requests lost” counts only the kind of traffic each failure hits</strong>: reads for the retry storm and the cold cache, jobs for the stale queue. The other kind mostly kept working. The tables also give the loss over all traffic, which is usually smaller.</p>
+<h2>What callers saw</h2><p>Share of the affected requests answered in time, second by second. Median of ${pick('retry-storm', 'rescue', 'none').length} runs. The fault is fully removed at the end of the grey band; policies are switched on four seconds later. An answer is credited to the moment the caller first asked, so a line can start to rise just before the switch-on: those callers were still retrying when help came.</p>
 <div class="key"><span><i style="background:var(--s2)"></i>No action</span><span><i style="background:var(--s3)"></i>Local overload control</span><span><i style="background:var(--s1)"></i>Recovery controller</span></div>
 ${FAILURES.map(timeline).join('')}
-<h2>Requests lost after help was switched on</h2><p>Bar: median. Line: lowest to highest run. The second number is runs that recovered. Lower is better.</p>${FAILURES.map(lostBars).join('')}
+<h2>Requests lost after help was switched on</h2><p>Affected requests only. Bar: median. Line: lowest to highest run. The second number is runs that recovered. Lower is better.</p>${FAILURES.map(lostBars).join('')}
 <h2>Rescue: switched on once stuck</h2><p>A dash means no run recovered within the 20 seconds watched.</p>${table('rescue', FAILURES)}
 <h2>Prevent: on from the start</h2><p>Losses count from the start of the fault. Recovery time counts from its end. For <em>busy</em> nothing breaks, so any loss beyond “No action” is harm done by the policy.</p>${table('prevent', [...FAILURES, 'busy', 'short-surge', 'lock-no-retries'])}
 <h2>Failures not used for tuning</h2><p>Written by an independent tester. In <em>hidden minority</em>, fast cached reads hide that every search fails.</p>${table('rescue', ['surge-both-flows', 'hidden-minority'], load('heldout'))}

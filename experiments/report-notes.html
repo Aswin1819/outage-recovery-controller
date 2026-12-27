@@ -1,6 +1,6 @@
 <p>Three real faults were each injected into a small system of separate processes with a real PostgreSQL, and then completely removed. Left alone, the system answered almost nobody afterwards, in every run. The question is what brings it back.</p>
 <ul>
-<li><strong>The controller, never told the cause, recovered all three failures in every run.</strong> It lost 19 to 33% of requests over the 20 seconds after it was switched on. No action lost all of them.</li>
+<li><strong>The controller, never told the cause, recovered all three failures in every run.</strong> It lost 19 to 33% of the affected requests over the 20 seconds after it was switched on. No action lost all of them.</li>
 <li><strong>Local overload control was better in all three.</strong> Adaptive limits plus dropping expired work, inside each service, recovered faster and lost 2 to 10%. If you can change the services, do that first.</li>
 <li><strong>A full restart recovered one run of fifteen.</strong> Traffic was not held back while it restarted, so the returning callers knocked the system over again. A restart behind closed doors was not tested.</li>
 <li><strong>The controller failed one of the two held-out failures.</strong> In <em>hidden minority</em> it noticed about 18 seconds late, and lost more requests in the time watched than doing nothing.</li>

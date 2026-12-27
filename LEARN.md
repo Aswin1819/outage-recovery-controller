@@ -135,7 +135,7 @@ Not necessarily. That is throughput. Ask how many of those answers arrived befor
 It cannot read that from metrics, so it tests it. It cuts traffic to a trickle, waits until the queue is fresh, and checks whether the trickle succeeds. Success with little load means load was the problem.
 
 **5. What if the trickle succeeds but the dependency only fails under load?**
-Then it enters the ramp, sees answers slow down, and cuts back to what the system can take. It may settle below full traffic or cycle. It does not fix that dependency. The dangerous case is a fault that never ends while part of the traffic still works. There the controller lost 96% of requests and doing nothing lost 46%, because it judges the flow as a whole and holds everything at the trickle. A fix would be to judge each kind of request separately; that is not built.
+Then it enters the ramp, sees answers slow down, and cuts back to what the system can take. It may settle below full traffic or cycle. It does not fix that dependency. The dangerous case is a fault that never ends while part of the traffic still works. There the controller lost 96% of reads, the affected kind, and doing nothing lost 46%, because it judges the flow as a whole and holds everything at the trickle. A fix would be to judge each kind of request separately; that is not built.
 
 **6. Why not just add a retry budget?**
 Do add one: it is cheap prevention. Switched on from the start, it stopped the retry storm and the stale queue from lasting, though slowly. But it cannot help when there are no retries (cold cache), and once the system was stuck it recovered 0 of 15 runs: removing retries does not remove a queue already full of dead work.
@@ -190,14 +190,14 @@ The control run: the same lock with retries switched off recovers alone. Only th
 >
 > Then I asked whether one controller could recover it without being told which of the three had happened. The hard part is that "still broken" and "fixed but stuck" look identical in the metrics. So the controller runs an experiment: it cuts traffic to a trickle, clears work nobody is waiting for, and looks at whether the trickle succeeds. If it does, it lets traffic back in while answers stay fast.
 >
-> I compared it with the usual fixes, each tuned first. The controller recovered all three every time, in about 4 to 9 seconds, and lost 19 to 33 percent of requests in the 20 seconds I watched. Doing nothing lost all of them. A full restart worked once in fifteen runs.
+> I compared it with the usual fixes, each tuned first. The controller recovered all three every time, in about 4 to 9 seconds, and lost 19 to 33 percent of the affected requests in the 20 seconds I watched. Doing nothing lost all of them. By affected I mean the kind of traffic that failure hits, reads or jobs; the other kind mostly kept working. A full restart worked once in fifteen runs.
 >
-> The most useful result was one against me: limits and deadline checks inside each service recovered faster and lost 10 percent at most. So my advice is to put deadlines and local limits in every service first. What I took from building the controller is how to tell a broken system from a stuck one, and how to compare fixes without fooling myself.
+> The most useful result was one against me: limits and deadline checks inside each service recovered faster and lost 10 percent of them at most. So my advice is to put deadlines and local limits in every service first. What I took from building the controller is how to tell a broken system from a stuck one, and how to compare fixes without fooling myself.
 
 
 ## 8. Exercise answers
 
-The numbers come from running each change twice on the machine described in the report ([raw output](results/exercises.txt)). Yours will differ a little.
+The numbers come from running each change twice on the machine described in the report ([raw output](results/exercises.txt)). Losses count only the kind of traffic the failure hits, which is reads in all five. Yours will differ a little.
 
 **1.** At 55 it stays stuck: 0% answered for the whole 90 seconds, although it was perfectly healthy at 55 before the fault. At 30 it recovers alone at once. The 250 is the best case on paper. How fast `lock-no-retries` clears its queue shows about 205 to 225 a second in practice, so 220 attempts leave nothing over to shrink the queue. Two lessons: measure capacity instead of calculating it, and count load with every retry included (at 30 that is 120 a second).
 
@@ -221,7 +221,7 @@ Personal project. Only measured numbers.
 
 - Built a fault-injection testbed (TypeScript, PostgreSQL, separate processes) that reproduces three outages which outlast their cause; without action, 15 of 15 runs stayed down after the fault was removed.
 - Designed a recovery controller that is not told the cause and recovered 15 of 15 runs in 4 to 9.5 seconds, with limits that expire within 2 seconds if the controller itself dies.
-- Compared it with six common fixes over 5 runs per case and published where it loses: local overload control lost 2 to 10% of requests against the controller's 19 to 33%.
+- Compared it with six common fixes over 5 runs per case and published where it loses: local overload control lost 2 to 10% of the affected kind of requests (reads or jobs) against the controller's 19 to 33%.
 
 ## 10. Where to read next
 

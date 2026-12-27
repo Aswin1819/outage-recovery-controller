@@ -2,9 +2,9 @@
 
 **The question.** Some systems stay down after the fault that broke them has been fixed. Can a controller that is *not told the cause* bring such a system back?
 
-**The answer, measured here.** Yes, but it is not the best way. The controller recovered three different failures in 15 of 15 runs, in about 4 to 9 seconds, losing 19 to 33% of requests while it did so. Without help all 15 runs stayed down, and a full restart rescued 1 of 15. But limits and deadline checks built **into each service** ("local overload control") recovered all three faster and lost only 2 to 10%. If you can change the services, do that first. In two of the harder cases the controller was worse than doing nothing; [they are listed below](#evidence).
+**The answer, measured here.** Yes, but it is not the best way. The controller recovered three different failures in 15 of 15 runs, in about 4 to 9 seconds, losing 19 to 33% of the affected requests while it did so. Without help all 15 runs stayed down, and a full restart rescued 1 of 15. But limits and deadline checks built **into each service** ("local overload control") recovered all three faster and lost only 2 to 10% of them. If you can change the services, do that first. In two of the harder cases the controller was worse than doing nothing; [they are listed below](#evidence).
 
-| Median requests lost in the 20 s after help is switched on (runs recovered) | Retry storm | Cold cache | Stale queue |
+| Median loss of the affected requests in the 20 s after help is switched on (runs recovered) | Retry storm | Cold cache | Stale queue |
 |---|---|---|---|
 | No action | 100% (0/5) | 100% (0/5) | 100% (0/5) |
 | Retry budget | 100% (0/5) | 100% (0/5) | 100% (0/5) |
@@ -16,6 +16,14 @@
 | Local overload control | 2.5% (5/5) | 10.0% (5/5) | 7.0% (5/5) |
 
 ![Share of requests answered in time, second by second, for each failure](results/timeline.svg)
+
+**“Requests lost” counts only the kind of traffic each failure hits:** reads for the retry storm and the cold cache, jobs for the stale queue. The other kind mostly kept working. Counted over *all* traffic the losses are smaller and the order of these three is the same:
+
+| Median loss of all requests | Retry storm | Cold cache | Stale queue |
+|---|---|---|---|
+| No action | 88.6% | 95.9% | 42.7% |
+| Recovery controller | 16.9% | 32.0% | 9.2% |
+| Local overload control | 2.2% | 9.6% | 3.0% |
 
 *Median of 5 runs. Answers are credited to when the caller first asked, so a line can rise just before the switch-on.*
 
@@ -55,7 +63,9 @@ Needs Node 24. PostgreSQL comes as an npm package and runs from this folder; not
 npm ci && npm run demo
 ```
 
-About two minutes. It runs each failure with and without the controller and draws what callers saw. Tests: `npm test` (under a second) and `npm run test:integration` (real processes and faults, a few minutes).
+About two minutes. It runs each failure with and without the controller and draws what callers saw. It watches for 15 seconds, and the cold cache needs 9 or more, so on a busy machine that one can miss the end: in one of four demo runs, with other disk work going on, the controller had not recovered it in time (77% answered over the last 5 seconds). The other three took 9 to 10 seconds. The slowdown is the likely reason, not a proven one.
+
+Tests: `npm test` (under a second) and `npm run test:integration` (real processes and faults, a few minutes).
 
 ## How the controller works
 
@@ -73,7 +83,7 @@ Every limit is a two-second lease, so a crashed controller cannot leave traffic 
 
 **Two questions, kept apart.** *Rescue*, the table above: the system is already stuck, and four seconds after the fault is gone a policy is switched on. *Prevent*: the policy was on all along. Prevention is much easier, and a retry budget, a static concurrency limit and a breaker each help there in some failures. See the report.
 
-**How success is counted.** A request is "answered in time" if any of its attempts got an answer within that attempt's deadline: 500 ms for reads, 1.5 s for jobs. It is counted at the moment the caller first asked. "Recovered" means at least 95% answered in time, and staying there. Both are judged from the callers' side; the controller has no say.
+**How success is counted.** A request is "answered in time" if any of its attempts got an answer within that attempt's deadline: 500 ms for reads, 1.5 s for jobs. It is counted at the moment the caller first asked. "Recovered" means at least 95% answered in time, and staying there. Both are judged from the callers' side; the controller has no say. Every loss and recovery below is for the affected kind of traffic, as in the first table; the report also shows the loss over all traffic.
 
 **Where the controller does not win**
 

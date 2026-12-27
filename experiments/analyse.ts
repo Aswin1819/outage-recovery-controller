@@ -22,13 +22,21 @@ export function missing(): string[] {
     .flatMap(([stage, plan]) => plan.map((s) => `${stage}/${fileName(s)}`)).filter((f) => !existsSync(join('results', 'raw', f)));
 }
 
+/** Share of all traffic lost, over the same period as `verdict.lost`, which counts only the flow the failure hits. */
+function lostOfAll(r: RunResult): number {
+  const bin = (ms: number) => Math.floor(ms / r.load.binMs), m = r.marks;
+  const from = m.engageMs > 0 ? bin(Math.max(m.clearMs, m.engageMs)) : bin(m.faultMs), to = bin(m.endMs);
+  const total = (k: 'offered' | 'good') => Object.values(r.load.flows).reduce((n, f) => n + f[k].slice(from, to).reduce((a, b) => a + b, 0), 0);
+  return 100 * (1 - total('good') / total('offered'));
+}
+
 export function summarise(runs: RunResult[]) {
   const v = runs.map((r) => r.verdict);
   const times = v.filter((x) => x.recovered).map((x) => x.recoverMs! / 1000);
   const lost = v.map((x) => (100 * x.lost) / x.offered);
   const spread = (xs: number[]) => xs.length ? { median: quantile(xs, 0.5), min: Math.min(...xs), max: Math.max(...xs) } : null;
   return {
-    runs: v.length, recovered: times.length, recoverSeconds: spread(times), lostPercent: spread(lost), lostRequests: spread(v.map((x) => x.lost)),
+    runs: v.length, recovered: times.length, recoverSeconds: spread(times), lostPercent: spread(lost), lostOfAllTrafficPercent: spread(runs.map(lostOfAll)), lostRequests: spread(v.map((x) => x.lost)),
     relapses: v.reduce((n, x) => n + x.relapses, 0),
     otherFlowPercent: spread(v.map((x) => 100 * x.otherFlowRatio)), restarts: runs.reduce((n, r) => n + r.restarts, 0),
     interventions: runs.reduce((n, r) => n + r.controllerLog.filter((e) => (e as { from: string; to: string }).from === 'WATCH' && (e as { to: string }).to === 'DRAIN').length, 0),
