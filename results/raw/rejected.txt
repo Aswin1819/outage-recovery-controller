@@ -1,0 +1,400 @@
+tune cold-cache__rescue__breaker-1000__s902.json: catalog exited by itself (3221226505)
+tune retry-storm__rescue__overload-control-0.5__s901.json: catalog did not start on lane 0
+tune cold-cache__rescue__breaker-6000__s902.json: load generator failed (3221226505): 
+tune retry-storm__rescue__static-rate-0.7__s902.json: connect ECONNREFUSED 127.0.0.1:4100
+tune cold-cache__rescue__controller-1.6__s902.json: load generator failed (3221226505): 
+tune cold-cache__rescue__breaker-3000__s902.json: load generator failed (3221226505): 
+tune retry-storm__rescue__static-concurrency-1__s902.json: connect ECONNREFUSED 127.0.0.1:4100
+tune stale-queue__rescue__retry-budget-0.2__s901.json: worker did not start on lane 2
+tune cold-cache__rescue__retry-budget-0.2__s902.json: catalog exited by itself (3221226505)
+tune cold-cache__rescue__static-rate-0.85__s901.json: catalog exited by itself (3221226505)
+tune retry-storm__rescue__retry-budget-0.2__s901.json: load generator failed (3221226505): 
+compare retry-storm__prevent__restart__s3.json: load generator failed (3221226505): 
+compare stale-queue__prevent__restart-services__s2.json: catalog did not start on lane 3
+compare cold-cache__rescue__restart__s4.json: catalog exited by itself (3221226505)
+compare stale-queue__prevent__breaker-6000__s1.json: catalog did not start on lane 2
+compare cold-cache__prevent__restart-services__s1.json: load generator failed (3221226505): 
+compare cold-cache__prevent__retry-budget-0.05__s1.json: load generator failed (3221226505): 
+compare stale-queue__rescue__controller-1.6__s4.json: load generator failed (3221226505): 
+compare cold-cache__prevent__drop-expired__s3.json: load generator failed (3221226505): 
+compare cold-cache__rescue__breaker-6000__s5.json: connect ECONNREFUSED 127.0.0.1:4130
+compare stale-queue__rescue__drop-expired__s1.json: the machine stalled for 1238 ms
+compare stale-queue__prevent__restart__s3.json: load generator failed (3221226505): 
+compare retry-storm__rescue__restart-services__s5.json: catalog did not start on lane 1
+compare busy__prevent__none__s3.json: load generator failed (3221226505): 
+compare retry-storm__rescue__controller-no-ramp__s2.json: load generator failed (3221226505): 
+compare retry-storm__prevent__none__s1.json: load generator failed (3221226505): 
+compare retry-storm__rescue__drop-expired__s5.json: load generator failed (3221226505): 
+compare retry-storm__rescue__restart__s1.json: only 4% answered in time before the fault
+compare cold-cache__rescue__static-concurrency-2__s1.json: connect ECONNREFUSED 127.0.0.1:4120
+compare busy__prevent__controller-1.6__s2.json: the machine stalled for 1127 ms
+compare stale-queue__prevent__drop-expired__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__static-rate-0.7__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__static-rate-0.7__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__breaker-6000__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__restart__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__restart__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__restart__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__static-rate-0.7__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__none__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__restart-services__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__drop-expired__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__controller-no-purge__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__none__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__static-rate-0.7__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__overload-control-0.7__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__none__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__none__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__retry-budget-0.05__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare busy__prevent__none__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__static-concurrency-2__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__breaker-6000__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__restart-services__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__controller-1.6__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__controller-no-purge__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__controller-1.6__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__drop-expired__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__retry-budget-0.05__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__restart-services__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__overload-control-0.7__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__retry-budget-0.05__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__retry-budget-0.05__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__controller-no-ramp__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__drop-expired__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__controller-no-purge__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__controller-no-ramp__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__retry-budget-0.05__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__breaker-6000__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__overload-control-0.7__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__breaker-6000__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__static-rate-0.7__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__restart-services__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare busy__prevent__drop-expired__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare lock-no-retries__prevent__none__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__none__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__controller-no-ramp__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__controller-no-ramp__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__static-concurrency-2__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__drop-expired__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare lock-no-retries__prevent__none__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__none__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__overload-control-0.7__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__retry-budget-0.05__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__retry-budget-0.05__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__static-concurrency-2__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__breaker-6000__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__static-rate-0.7__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__static-concurrency-2__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__restart-services__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__prevent__overload-control-0.7__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare busy__prevent__static-rate-0.7__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__static-concurrency-2__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__overload-control-0.7__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__none__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__restart__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__retry-budget-0.05__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__controller-1.6__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__overload-control-0.7__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__prevent__retry-budget-0.05__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__prevent__controller-1.6__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__static-rate-0.7__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__controller-1.6__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__restart-services__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__controller-no-ramp__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__static-concurrency-2__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__restart-services__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__overload-control-0.7__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__none__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__breaker-6000__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__drop-expired__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__controller-1.6__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__overload-control-0.7__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__breaker-6000__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare busy__prevent__restart__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__drop-expired__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__restart-services__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__controller-no-purge__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare busy__prevent__static-rate-0.7__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__none__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__controller-no-ramp__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__retry-budget-0.05__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__breaker-6000__s3.json: load generator failed (3221226505): 
+compare short-surge__prevent__restart__s2.json: catalog did not start on lane 3
+compare cold-cache__rescue__drop-expired__s3.json: the machine stalled for 1127 ms
+compare cold-cache__prevent__restart-services__s3.json: load generator failed (3221226505): 
+compare retry-storm__rescue__static-rate-0.7__s5.json: load generator failed (3221226505): 
+compare cold-cache__rescue__controller-1.6__s5.json: controller did not start (found afterwards: it never wrote a line)
+compare stale-queue__rescue__controller-no-purge__s3.json: controller did not start (found afterwards: it never wrote a line)
+compare stale-queue__rescue__controller-no-ramp__s1.json: controller did not start (found afterwards: it never wrote a line)
+compare cold-cache__rescue__controller-no-purge__s3.json: only 1% answered in time before the fault
+compare retry-storm__rescue__overload-control-0.7__s4.json: load generator failed (3221226505): 
+compare stale-queue__prevent__restart-services__s2.json: load generator failed (3221226505): 
+compare stale-queue__rescue__controller-1.6__s4.json: controller exited by itself (3221226505), controller did not start on lane 2
+compare cold-cache__prevent__retry-budget-0.05__s1.json: the machine stalled for 1811 ms
+compare cold-cache__prevent__restart-services__s1.json: the machine stalled for 1811 ms
+compare cold-cache__prevent__drop-expired__s3.json: the machine stalled for 1811 ms
+compare retry-storm__prevent__none__s1.json: load generator failed (3221226505): 
+compare stale-queue__rescue__controller-no-ramp__s1.json: load generator failed (3221226505): 
+compare retry-storm__rescue__drop-expired__s5.json: the machine stalled for 1958 ms
+compare retry-storm__rescue__controller-no-ramp__s2.json: the machine stalled for 1958 ms
+compare retry-storm__rescue__restart__s1.json: the machine stalled for 1958 ms
+compare cold-cache__rescue__breaker-6000__s3.json: connect ENOBUFS 127.0.0.1:4133 - Local (undefined:undefined)
+compare stale-queue__rescue__controller-no-purge__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__prevent__drop-expired__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__static-rate-0.7__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__static-rate-0.7__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__breaker-6000__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__restart__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__restart__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__restart__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__static-rate-0.7__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__none__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__restart-services__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__drop-expired__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__controller-no-purge__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__none__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__static-rate-0.7__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__overload-control-0.7__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__none__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__none__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__retry-budget-0.05__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare busy__prevent__none__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__static-concurrency-2__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__breaker-6000__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__restart-services__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__controller-1.6__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__controller-no-purge__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__controller-1.6__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__drop-expired__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__retry-budget-0.05__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__restart-services__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__overload-control-0.7__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__retry-budget-0.05__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__retry-budget-0.05__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__controller-no-ramp__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__drop-expired__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__controller-no-purge__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__drop-expired__s3.json: the machine stalled for 1958 ms
+compare cold-cache__rescue__static-concurrency-2__s1.json: only 0% answered in time before the fault
+compare stale-queue__rescue__overload-control-0.7__s5.json: load generator failed (3221226505): 
+compare retry-storm__rescue__breaker-6000__s4.json: load generator failed (3221226505): 
+compare cold-cache__rescue__restart-services__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare busy__prevent__drop-expired__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare lock-no-retries__prevent__none__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__none__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__controller-no-ramp__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__controller-no-ramp__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__static-concurrency-2__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__drop-expired__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare lock-no-retries__prevent__none__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__none__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__overload-control-0.7__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__retry-budget-0.05__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__retry-budget-0.05__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__static-concurrency-2__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__breaker-6000__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__static-rate-0.7__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__static-concurrency-2__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__restart-services__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__prevent__overload-control-0.7__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare busy__prevent__static-rate-0.7__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__static-concurrency-2__s4.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__overload-control-0.7__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__none__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__restart__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__retry-budget-0.05__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__controller-1.6__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__overload-control-0.7__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__prevent__retry-budget-0.05__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__prevent__controller-1.6__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__static-rate-0.7__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__controller-1.6__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__restart-services__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__controller-no-ramp__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__static-concurrency-2__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__restart-services__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__overload-control-0.7__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__none__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare stale-queue__rescue__breaker-6000__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__drop-expired__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__rescue__controller-1.6__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__overload-control-0.7__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__breaker-6000__s3.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare busy__prevent__restart__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__drop-expired__s2.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare retry-storm__prevent__restart-services__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare cold-cache__rescue__retry-budget-0.05__s4.json: load generator failed (3221226505): 
+compare cold-cache__rescue__static-rate-0.7__s4.json: the machine stalled for 1098 ms
+compare cold-cache__rescue__controller-no-purge__s4.json: the machine stalled for 1098 ms
+compare cold-cache__rescue__none__s3.json: the machine stalled for 1098 ms
+compare stale-queue__rescue__retry-budget-0.05__s3.json: only 6% answered in time before the fault
+compare busy__prevent__static-rate-0.7__s2.json: the machine stalled for 1098 ms
+compare retry-storm__rescue__static-rate-0.7__s5.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+compare short-surge__prevent__restart__s2.json: load generator failed (3221226505): 
+compare cold-cache__rescue__controller-1.6__s5.json: only 0% answered in time before the fault
+compare cold-cache__rescue__controller-no-purge__s3.json: catalog did not start on lane 2
+compare stale-queue__rescue__controller-no-purge__s1.json: load generator failed (3221226505): 
+compare retry-storm__rescue__static-concurrency-2__s4.json: catalog did not start on lane 2
+compare stale-queue__rescue__restart-services__s3.json: only 65% answered in time before the fault
+compare short-surge__prevent__none__s3.json: load generator failed (3221226505): 
+compare retry-storm__rescue__restart__s4.json: catalog exited by itself (3221226505), catalog did not start on lane 3
+compare retry-storm__rescue__controller-no-purge__s5.json: load generator failed (3221226505): 
+compare stale-queue__rescue__overload-control-0.7__s1.json: load generator failed (3221226505): 
+compare retry-storm__rescue__breaker-6000__s4.json: connect ECONNREFUSED 127.0.0.1:4130
+compare cold-cache__rescue__restart-services__s1.json: catalog exited by itself (3221226505)
+compare cold-cache__rescue__static-rate-0.7__s3.json: catalog did not start on lane 0
+compare cold-cache__prevent__retry-budget-0.05__s2.json: load generator failed (3221226505): 
+compare stale-queue__rescue__restart-services__s5.json: load generator failed (3221226505): 
+compare cold-cache__rescue__controller-1.6__s5.json: load generator failed (3221226505): 
+compare short-surge__prevent__restart__s2.json: edge exited by itself (3221226505)
+compare stale-queue__rescue__none__s2.json: catalog did not start on lane 1
+compare busy__prevent__breaker-6000__s1.json: load generator failed (3221226505): 
+compare busy__prevent__controller-1.6__s2.json: from a period of memory shortage
+compare busy__prevent__drop-expired__s2.json: from a period of memory shortage
+compare busy__prevent__none__s3.json: from a period of memory shortage
+compare busy__prevent__overload-control-0.7__s3.json: from a period of memory shortage
+compare busy__prevent__restart__s2.json: from a period of memory shortage
+compare busy__prevent__retry-budget-0.05__s2.json: from a period of memory shortage
+compare busy__prevent__retry-budget-0.05__s3.json: from a period of memory shortage
+compare busy__prevent__static-rate-0.7__s3.json: from a period of memory shortage
+compare cold-cache__prevent__controller-1.6__s3.json: from a period of memory shortage
+compare cold-cache__prevent__none__s3.json: from a period of memory shortage
+compare cold-cache__prevent__overload-control-0.7__s1.json: from a period of memory shortage
+compare cold-cache__prevent__overload-control-0.7__s2.json: from a period of memory shortage
+compare cold-cache__prevent__overload-control-0.7__s3.json: from a period of memory shortage
+compare cold-cache__prevent__restart-services__s3.json: from a period of memory shortage
+compare cold-cache__prevent__restart__s1.json: from a period of memory shortage
+compare cold-cache__prevent__static-rate-0.7__s2.json: from a period of memory shortage
+compare cold-cache__rescue__breaker-6000__s4.json: from a period of memory shortage
+compare cold-cache__rescue__breaker-6000__s5.json: from a period of memory shortage
+compare cold-cache__rescue__controller-1.6__s3.json: the machine stalled for 392 ms
+compare cold-cache__rescue__controller-no-purge__s1.json: from a period of memory shortage
+compare cold-cache__rescue__controller-no-ramp__s4.json: from a period of memory shortage
+compare cold-cache__rescue__drop-expired__s5.json: the machine stalled for 392 ms
+compare cold-cache__rescue__restart-services__s3.json: from a period of memory shortage
+compare cold-cache__rescue__restart__s4.json: from a period of memory shortage
+compare cold-cache__rescue__retry-budget-0.05__s2.json: from a period of memory shortage
+compare lock-no-retries__prevent__none__s5.json: from a period of memory shortage
+compare retry-storm__prevent__breaker-6000__s1.json: from a period of memory shortage
+compare retry-storm__prevent__breaker-6000__s3.json: from a period of memory shortage
+compare retry-storm__prevent__controller-1.6__s2.json: from a period of memory shortage
+compare retry-storm__prevent__none__s3.json: from a period of memory shortage
+compare retry-storm__prevent__restart__s3.json: from a period of memory shortage
+compare retry-storm__prevent__static-rate-0.7__s2.json: from a period of memory shortage
+compare retry-storm__rescue__breaker-6000__s3.json: from a period of memory shortage
+compare retry-storm__rescue__drop-expired__s3.json: from a period of memory shortage
+compare retry-storm__rescue__drop-expired__s4.json: from a period of memory shortage
+compare retry-storm__rescue__overload-control-0.7__s1.json: from a period of memory shortage
+compare retry-storm__rescue__overload-control-0.7__s3.json: from a period of memory shortage
+compare retry-storm__rescue__overload-control-0.7__s4.json: from a period of memory shortage
+compare retry-storm__rescue__restart-services__s5.json: from a period of memory shortage
+compare retry-storm__rescue__retry-budget-0.05__s4.json: from a period of memory shortage
+compare retry-storm__rescue__static-concurrency-2__s1.json: from a period of memory shortage
+compare retry-storm__rescue__static-concurrency-2__s2.json: from a period of memory shortage
+compare retry-storm__rescue__static-rate-0.7__s2.json: from a period of memory shortage
+compare short-surge__prevent__breaker-6000__s1.json: from a period of memory shortage
+compare short-surge__prevent__controller-1.6__s1.json: from a period of memory shortage
+compare short-surge__prevent__controller-1.6__s2.json: from a period of memory shortage
+compare short-surge__prevent__overload-control-0.7__s3.json: from a period of memory shortage
+compare short-surge__prevent__retry-budget-0.05__s3.json: from a period of memory shortage
+compare short-surge__prevent__static-rate-0.7__s2.json: from a period of memory shortage
+compare stale-queue__prevent__breaker-6000__s1.json: from a period of memory shortage
+compare stale-queue__prevent__controller-1.6__s3.json: from a period of memory shortage
+compare stale-queue__prevent__drop-expired__s1.json: from a period of memory shortage
+compare stale-queue__prevent__drop-expired__s2.json: from a period of memory shortage
+compare stale-queue__prevent__none__s1.json: from a period of memory shortage
+compare stale-queue__prevent__none__s3.json: from a period of memory shortage
+compare stale-queue__prevent__restart__s3.json: from a period of memory shortage
+compare stale-queue__prevent__retry-budget-0.05__s1.json: from a period of memory shortage
+compare stale-queue__prevent__retry-budget-0.05__s2.json: from a period of memory shortage
+compare stale-queue__prevent__static-concurrency-2__s1.json: from a period of memory shortage
+compare stale-queue__prevent__static-rate-0.7__s3.json: from a period of memory shortage
+compare stale-queue__rescue__controller-1.6__s1.json: the machine stalled for 392 ms
+compare stale-queue__rescue__controller-no-purge__s2.json: the machine stalled for 392 ms
+compare stale-queue__rescue__controller-no-ramp__s2.json: from a period of memory shortage
+compare stale-queue__rescue__controller-no-ramp__s4.json: from a period of memory shortage
+compare stale-queue__rescue__drop-expired__s1.json: from a period of memory shortage
+compare stale-queue__rescue__drop-expired__s3.json: from a period of memory shortage
+compare stale-queue__rescue__none__s1.json: from a period of memory shortage
+compare stale-queue__rescue__none__s3.json: from a period of memory shortage
+compare stale-queue__rescue__overload-control-0.7__s4.json: from a period of memory shortage
+compare stale-queue__rescue__restart__s2.json: from a period of memory shortage
+compare stale-queue__rescue__retry-budget-0.05__s4.json: from a period of memory shortage
+compare stale-queue__rescue__static-concurrency-2__s1.json: from a period of memory shortage
+compare stale-queue__rescue__static-concurrency-2__s2.json: from a period of memory shortage
+compare stale-queue__rescue__static-concurrency-2__s5.json: from a period of memory shortage
+compare stale-queue__rescue__static-rate-0.7__s1.json: from a period of memory shortage
+compare stale-queue__rescue__static-rate-0.7__s4.json: from a period of memory shortage
+compare stale-queue__rescue__none__s1.json: catalog did not start on lane 0
+compare retry-storm__rescue__static-concurrency-2__s1.json: connect ECONNREFUSED 127.0.0.1:4120
+compare stale-queue__prevent__restart__s3.json: edge exited by itself (3221226505)
+compare cold-cache__prevent__overload-control-0.7__s2.json: catalog exited by itself (3221226505)
+compare stale-queue__rescue__controller-no-ramp__s4.json: catalog did not start on lane 0
+compare stale-queue__rescue__overload-control-0.7__s2.json: worker did not start on lane 0
+compare stale-queue__rescue__overload-control-0.7__s2.json: load generator failed (3221226505): 
+compare cold-cache__rescue__restart__s5.json: catalog did not start on lane 2
+compare stale-queue__rescue__restart-services__s4.json: load generator failed (3221226505): 
+compare retry-storm__rescue__controller-no-purge__s2.json: load generator failed (3221226505): 
+compare stale-queue__rescue__restart-services__s2.json: edge exited by itself (3221226505)
+compare cold-cache__rescue__controller-no-ramp__s1.json: load generator failed (3221226505): 
+compare stale-queue__rescue__overload-control-0.7__s2.json: load generator failed (3221226505): 
+compare retry-storm__prevent__restart__s1.json: catalog exited by itself (3221226505), catalog did not start on lane 2
+compare stale-queue__rescue__restart__s4.json: load generator failed (3221226505): 
+compare stale-queue__prevent__restart__s2.json: load generator failed (3221226505): 
+compare cold-cache__prevent__restart__s2.json: catalog exited by itself (3221226505), catalog did not start on lane 1
+compare cold-cache__prevent__controller-1.6__s2.json: load generator failed (3221226505): 
+compare retry-storm__rescue__controller-no-purge__s3.json: edge exited by itself (3221226505)
+compare retry-storm__prevent__restart__s2.json: load generator failed (3221226505): 
+compare retry-storm__prevent__restart__s1.json: catalog did not start on lane 1
+compare stale-queue__prevent__restart__s2.json: load generator failed (3221226505): 
+compare retry-storm__rescue__breaker-6000__s2.json: load generator failed (3221226505): 
+compare retry-storm__rescue__retry-budget-0.05__s2.json: load generator failed (3221226505): 
+compare retry-storm__rescue__restart-services__s4.json: load generator failed (3221226505): 
+compare cold-cache__prevent__retry-budget-0.05__s3.json: catalog did not start on lane 2
+compare retry-storm__rescue__controller-no-purge__s1.json: load generator failed (3221226505): 
+compare retry-storm__prevent__overload-control-0.7__s2.json: worker did not start on lane 0
+compare retry-storm__prevent__restart__s1.json: load generator failed (3221226505): 
+compare retry-storm__prevent__restart__s1.json: load generator failed (3221226505): 
+compare retry-storm__prevent__restart__s1.json: load generator failed (3221226505): 
+compare retry-storm__prevent__restart__s1.json: load generator failed (3221226505): 
+compare retry-storm__prevent__restart__s1.json: load generator failed (3221226505): 
+heldout surge-both-flows__rescue__restart__s2.json: load generator failed (3221226505): 
+heldout surge-both-flows__rescue__drop-expired__s3.json: load generator failed (3221226505): 
+heldout hidden-minority__rescue__restart-services__s2.json: load generator failed (3221226505): 
+heldout surge-both-flows__rescue__controller-1.6__s2.json: load generator failed (3221226505): 
+heldout surge-both-flows__rescue__overload-control-0.7__s1.json: load generator failed (3221226505): 
+heldout hidden-minority__rescue__breaker-6000__s2.json: catalog did not start on lane 1
+heldout surge-both-flows__rescue__retry-budget-0.05__s2.json: load generator failed (3221226505): 
+heldout surge-both-flows__rescue__controller-1.6__s3.json: load generator failed (3221226505): 
+heldout surge-both-flows__rescue__none__s3.json: load generator failed (3221226505): 
+heldout surge-both-flows__rescue__static-concurrency-2__s1.json: connect ECONNREFUSED 127.0.0.1:4110
+heldout surge-both-flows__rescue__restart__s2.json: load generator failed (3221226505): 
+heldout surge-both-flows__rescue__controller-1.6__s2.json: load generator failed (3221226505): 
+heldout surge-both-flows__rescue__static-concurrency-2__s1.json: connect ECONNREFUSED 127.0.0.1:4100
+heldout surge-both-flows__rescue__static-concurrency-2__s1.json: load generator failed (3221226505): 
+long retry-storm__rescue__none__s1.json: load generator failed (3221226505): 
+long cold-cache__rescue__none__s1.json: the machine stalled for 259 ms
+long stale-queue__rescue__static-concurrency-2__s1.json: load generator failed (3221226505): 
+long stale-queue__rescue__breaker-6000__s1.json: the machine stalled for 1388 ms
+long retry-storm__rescue__static-concurrency-2__s1.json: load generator failed (3221226505): 
+long cold-cache__rescue__breaker-6000__s1.json: the machine stalled for 1388 ms
+long retry-storm__rescue__retry-budget-0.05__s1.json: the machine ran out of sockets 62 times
+long cold-cache__rescue__static-concurrency-2__s1.json: the machine ran out of sockets 23584 times
+long cold-cache__rescue__static-rate-0.7__s1.json: the machine stalled for 525 ms
+long retry-storm__rescue__breaker-6000__s1.json: the machine stalled for 525 ms
+long cold-cache__rescue__retry-budget-0.05__s1.json: the machine stalled for 604 ms
+long cold-cache__rescue__breaker-6000__s1.json: connect ECONNREFUSED 127.0.0.1:4120
+long cold-cache__rescue__none__s1.json: load generator failed (3221226505): 
+long stale-queue__rescue__static-concurrency-2__s1.json: the machine stalled for 696 ms
+long retry-storm__rescue__none__s1.json: the machine stalled for 696 ms
+long cold-cache__rescue__breaker-6000__s1.json: load generator failed (3221226505): 
+long retry-storm__rescue__static-concurrency-2__s1.json: load generator failed (3221226505): 
+long cold-cache__rescue__static-concurrency-2__s1.json: load generator failed (3221226505): 
+long retry-storm__rescue__retry-budget-0.05__s1.json: the machine stalled for 1374 ms
+long stale-queue__rescue__breaker-6000__s1.json: the machine stalled for 1374 ms
+long cold-cache__rescue__retry-budget-0.05__s1.json: connect ENOBUFS 127.0.0.1:4190 - Local (undefined:undefined)
+long retry-storm__rescue__breaker-6000__s1.json: load generator failed (3221226505): 
+long cold-cache__rescue__static-rate-0.7__s1.json: the machine stalled for 1374 ms
+long retry-storm__rescue__static-concurrency-2__s1.json: connect ECONNREFUSED 127.0.0.1:4120
+long retry-storm__rescue__retry-budget-0.05__s1.json: edge exited by itself (3221226505)
+long cold-cache__rescue__retry-budget-0.05__s1.json: the machine stalled for 255 ms

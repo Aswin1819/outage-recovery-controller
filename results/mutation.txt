@@ -1,0 +1,21 @@
+┌─────────┬───────────┬────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────┬──────────┬─────────┬────────┐
+│ (index) │ invariant │ broken on purpose                          │ test                                                                               │ normal   │ broken  │ caught │
+├─────────┼───────────┼────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────┼────────┤
+│ 0       │ 'I1'      │ 'unexpired jobs are discarded'             │ 'integration/stack.test.ts: only expired jobs are discarded'                       │ 'passes' │ 'fails' │ true   │
+│ 1       │ 'I1'      │ 'jobs without a deadline are discarded'    │ 'integration/stack.test.ts: only expired jobs are discarded'                       │ 'passes' │ 'fails' │ true   │
+│ 2       │ 'I1'      │ 'live reads are discarded'                 │ 'integration/invariants.test.ts: reads that can still be answered in time are not' │ 'passes' │ 'fails' │ true   │
+│ 3       │ 'I2'      │ 'a limit never expires'                    │ 'unit/parts.test.ts: a lease that is not renewed falls back to its idle value'     │ 'passes' │ 'fails' │ true   │
+│ 4       │ 'I2'      │ 'the controller asks for 8 s leases'       │ 'integration/invariants.test.ts: a frozen edge gets no renewals, and no lease is ' │ 'passes' │ 'fails' │ true   │
+│ 5       │ 'I3'      │ 'the edge accepts a rate of zero'          │ 'unit/parts.test.ts: the edge refuses a rate that would stop all traffic'          │ 'passes' │ 'fails' │ true   │
+│ 6       │ 'I3'      │ 'cuts have no floor'                       │ 'unit/invariants.test.ts: I3: however badly readmission goes, the rate stays at o' │ 'passes' │ 'fails' │ true   │
+│ 7       │ 'I4'      │ 'an older controller is obeyed'            │ 'unit/parts.test.ts: an older controller cannot overrule a newer one'              │ 'passes' │ 'fails' │ true   │
+│ 8       │ 'I5'      │ 'NaN and negative numbers are accepted'    │ 'unit/invariants.test.ts: impossible numbers from the backend, or in the first re' │ 'passes' │ 'fails' │ true   │
+│ 9       │ 'I5'      │ 'a missing edge keeps the last directive'  │ 'unit/brain.test.ts: missing metrics during an intervention: nothing is renewed'   │ 'passes' │ 'fails' │ true   │
+│ 10      │ 'I5'      │ 'repeated sequence numbers count as fresh' │ 'integration/invariants.test.ts: a frozen edge gets no renewals, and no lease is ' │ 'passes' │ 'fails' │ true   │
+│ 11      │ 'I6'      │ 'the backend is not asked'                 │ 'unit/brain.test.ts: edge claims failure but the backend is healthy: no action'    │ 'passes' │ 'fails' │ true   │
+│ 12      │ 'I6'      │ 'a silent backend counts as agreement'     │ 'unit/brain.test.ts: a backend that keeps going silent is not taken as agreement'  │ 'passes' │ 'fails' │ true   │
+│ 13      │ 'I5'      │ 'old conclusions survive a long gap'       │ 'unit/brain.test.ts: after a gap longer than a lease the controller starts again ' │ 'passes' │ 'fails' │ true   │
+│ 14      │ 'I7'      │ 'the controller imports the scenarios'     │ 'unit/parts.test.ts: the controller is not told the cause'                         │ 'passes' │ 'fails' │ true   │
+│ 15      │ 'I7'      │ 'the controller reads the load plan'       │ 'unit/invariants.test.ts: the controller reads only ports and its own settings fr' │ 'passes' │ 'fails' │ true   │
+└─────────┴───────────┴────────────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────────┴──────────┴─────────┴────────┘
+16 of 16 caught

@@ -1,0 +1,37 @@
+Output of exercises 1 to 5 in LEARN.md, each run twice on 2026-12-26 with the one-line change described there.
+To repeat one: make the change, run the command from exercise 1 with the scenario and policy named below, then undo it.
+
+### rate55 retry-storm none
+retry-storm | none | seed 1: NOT recovered, answered 0/4909 (0.0%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 11 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+retry-storm | none | seed 2: NOT recovered, answered 0/4911 (0.0%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 8 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+### rate30 retry-storm none
+retry-storm | none | seed 1: recovered 0 ms, answered 887/887 (100.0%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 4 0 0 0 0 0 13 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+retry-storm | none | seed 2: recovered 0 ms, answered 879/879 (100.0%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 20 0 0 0 0 0 26 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+### attempts2 retry-storm none
+retry-storm | none | seed 1: NOT recovered, answered 0/4465 (0.0%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+retry-storm | none | seed 2: NOT recovered, answered 0/4466 (0.0%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 8 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+### newest retry-storm none
+retry-storm | none | seed 2: recovered 0 ms, answered 3016/3016 (100.0%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 6 0 0 37 78 99 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+retry-storm | none | seed 1: recovered 0 ms, answered 2962/2962 (100.0%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 5 0 0 33 76 98 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+### latefill cold-cache none
+cold-cache | none | seed 1: recovered 11500 ms, answered 25363/26832 (94.5%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 41 0 0 0 0 4 16 28 38 42 51 60 59 70 78 77 83 84 88 92 93 97 97 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+cold-cache | none | seed 2: recovered 12000 ms, answered 25656/27199 (94.3%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 38 0 0 0 0 4 13 25 35 41 47 56 64 72 76 76 81 82 90 91 91 95 98 98 99 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+### probe200 retry-storm,cold-cache controller:1.6
+retry-storm | controller:1.6 | seed 1: recovered 2250 ms, answered 2730/2962 (92.2%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 5 0 0 0 0 0 0 0 1 21 40 92 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+retry-storm | controller:1.6 | seed 2: recovered 2250 ms, answered 2764/3016 (91.6%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 8 0 0 0 0 0 0 0 1 13 31 94 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+cold-cache | controller:1.6 | seed 2: recovered 5250 ms, answered 7283/8991 (81.0%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 38 0 0 0 0 0 0 0 0 0 5 39 43 47 92 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+cold-cache | controller:1.6 | seed 1: recovered 5250 ms, answered 7217/8922 (80.9%), healthy 100%, relapses 0, other flow 100%
+  per second: 100 100 100 100 100 100 40 0 0 0 0 0 0 0 0 0 5 43 45 46 88 97 100 100 100 100 100 100 100 100 100 100 100 100 100

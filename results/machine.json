@@ -1,0 +1,9 @@
+{
+  "cpu": "AMD Ryzen 7 250 w/ Radeon 780M Graphics",
+  "logicalCores": 16,
+  "memoryGB": 13.7,
+  "os": "win32 10.0.26300",
+  "node": "v24.15.0",
+  "date": "2026-12-26",
+  "lanes": 3
+}

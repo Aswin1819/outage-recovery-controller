@@ -1,0 +1,4148 @@
+{
+ "compare": {
+  "busy|prevent|breaker:6000": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostRequests": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "busy|prevent|controller:1.6": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostRequests": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "busy|prevent|drop-expired": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostRequests": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "busy|prevent|none": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostRequests": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "busy|prevent|overload-control:0.7": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostRequests": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "busy|prevent|restart": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostRequests": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "busy|prevent|restart-services": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostRequests": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "busy|prevent|retry-budget:0.05": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostRequests": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "busy|prevent|static-concurrency:2": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 0.03714020427112349,
+    "min": 0,
+    "max": 0.1309390198279087
+   },
+   "lostRequests": {
+    "median": 2,
+    "min": 0,
+    "max": 7
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 99.94805194805195,
+    "min": 99.9478895257947,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "busy|prevent|static-rate:0.7": {
+   "runs": 3,
+   "recovered": 1,
+   "recoverSeconds": {
+    "median": 11.5,
+    "min": 11.5,
+    "max": 11.5
+   },
+   "lostPercent": {
+    "median": 4.7886270108492335,
+    "min": 3.9931869795609387,
+    "max": 5.366759517177345
+   },
+   "lostRequests": {
+    "median": 256,
+    "min": 211,
+    "max": 289
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 99.05956112852664,
+    "min": 98.7012987012987,
+    "max": 99.47889525794685
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 94.52201933404942,
+    "min": 93.8753959873284,
+    "max": 99.55005624296963
+   }
+  },
+  "cold-cache|prevent|breaker:6000": {
+   "runs": 3,
+   "recovered": 1,
+   "recoverSeconds": {
+    "median": 19.25,
+    "min": 19.25,
+    "max": 19.25
+   },
+   "lostPercent": {
+    "median": 80.02560819462228,
+    "min": 75.23212627669452,
+    "max": 80.18649815043156
+   },
+   "lostRequests": {
+    "median": 10405,
+    "min": 9723,
+    "max": 10625
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 67.798796216681,
+    "min": 67.1975893241498,
+    "max": 96.9600725952813
+   }
+  },
+  "cold-cache|prevent|controller:1.6": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 5.25,
+    "min": 5,
+    "max": 5.25
+   },
+   "lostPercent": {
+    "median": 24.17714845221059,
+    "min": 24.10244506344785,
+    "max": 24.776510480887794
+   },
+   "lostRequests": {
+    "median": 3210,
+    "min": 3115,
+    "max": 3215
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 3,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "cold-cache|prevent|drop-expired": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 98.75154130702836,
+    "min": 98.48344165892912,
+    "max": 98.89282217368381
+   },
+   "lostRequests": {
+    "median": 12814,
+    "min": 12728,
+    "max": 13130
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0.12914334911752046
+   }
+  },
+  "cold-cache|prevent|none": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 98.87775852978835,
+    "min": 98.67447595561036,
+    "max": 99.09470752089136
+   },
+   "lostRequests": {
+    "median": 12807,
+    "min": 12804,
+    "max": 13128
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "cold-cache|prevent|overload-control:0.7": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 4,
+    "min": 3.25,
+    "max": 4.25
+   },
+   "lostPercent": {
+    "median": 13.971529713037583,
+    "min": 13.070283600493218,
+    "max": 16.8446301454658
+   },
+   "lostRequests": {
+    "median": 1855,
+    "min": 1696,
+    "max": 2177
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "cold-cache|prevent|restart": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 90.71326353844995,
+    "min": 90.4053637484587,
+    "max": 95.24914887031879
+   },
+   "lostRequests": {
+    "median": 12044,
+    "min": 11731,
+    "max": 12310
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 95.1501154734411,
+    "min": 94.38669438669439,
+    "max": 97.74590163934425
+   },
+   "restarts": 9,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 12.510748065348237,
+    "min": 4.900181488203267,
+    "max": 14.162720619888075
+   }
+  },
+  "cold-cache|prevent|restart-services": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 91.49644073042401,
+    "min": 90.14084507042253,
+    "max": 91.64611590628853
+   },
+   "lostRequests": {
+    "median": 11892,
+    "min": 11825,
+    "max": 11968
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 95.90163934426229,
+    "min": 94.06392694063926,
+    "max": 96.46569646569647
+   },
+   "restarts": 9,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 16.379310344827587,
+    "min": 15.841584158415841,
+    "max": 20.46431642304385
+   }
+  },
+  "cold-cache|prevent|retry-budget:0.05": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 98.80997213225879,
+    "min": 98.67688022284122,
+    "max": 98.92108508014796
+   },
+   "lostRequests": {
+    "median": 12836,
+    "min": 12753,
+    "max": 13119
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "cold-cache|prevent|static-concurrency:2": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 3.75,
+    "min": 3.5,
+    "max": 4
+   },
+   "lostPercent": {
+    "median": 13.401664611590629,
+    "min": 13.300835654596101,
+    "max": 14.107102508096709
+   },
+   "lostRequests": {
+    "median": 1739,
+    "min": 1719,
+    "max": 1873
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "cold-cache|prevent|static-rate:0.7": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 60.88933415536375,
+    "min": 60.739709068399875,
+    "max": 61.78353543722226
+   },
+   "lostRequests": {
+    "median": 7901,
+    "min": 7850,
+    "max": 8203
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 37.6668101592768,
+    "min": 37.61822871883061,
+    "max": 39.7005444646098
+   }
+  },
+  "cold-cache|rescue|breaker:6000": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 97.17022202873314,
+    "min": 96.78567456345235,
+    "max": 97.8031831427931
+   },
+   "lostRequests": {
+    "median": 8784,
+    "min": 8702,
+    "max": 8928
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "cold-cache|rescue|controller-no-purge": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 98.94678492239468,
+    "min": 91.95247702308899,
+    "max": 99.82398239823982
+   },
+   "lostRequests": {
+    "median": 8925,
+    "min": 8204,
+    "max": 9171
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 5,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 3.9525691699604746,
+    "min": 0.6233303650934996,
+    "max": 32.21415607985481
+   }
+  },
+  "cold-cache|rescue|controller-no-ramp": {
+   "runs": 5,
+   "recovered": 4,
+   "recoverSeconds": {
+    "median": 12.875,
+    "min": 9.25,
+    "max": 13.5
+   },
+   "lostPercent": {
+    "median": 49.834983498349835,
+    "min": 37.60367630576104,
+    "max": 59.33481152993348
+   },
+   "lostRequests": {
+    "median": 4530,
+    "min": 3355,
+    "max": 5352
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 19,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 67.58893280632411,
+    "max": 100
+   }
+  },
+  "cold-cache|rescue|controller:1.6": {
+   "runs": 5,
+   "recovered": 5,
+   "recoverSeconds": {
+    "median": 9.25,
+    "min": 9,
+    "max": 9.5
+   },
+   "lostPercent": {
+    "median": 33.45662407531943,
+    "min": 31.040487592511973,
+    "max": 34.169416941694166
+   },
+   "lostRequests": {
+    "median": 2985,
+    "min": 2850,
+    "max": 3106
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 5,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "cold-cache|rescue|drop-expired": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 99.8911623857205,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 9020,
+    "min": 8922,
+    "max": 9178
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "cold-cache|rescue|none": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 9020,
+    "min": 8922,
+    "max": 9188
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "cold-cache|rescue|overload-control:0.7": {
+   "runs": 5,
+   "recovered": 5,
+   "recoverSeconds": {
+    "median": 4,
+    "min": 3.75,
+    "max": 4.75
+   },
+   "lostPercent": {
+    "median": 9.986550100874243,
+    "min": 9.1019955654102,
+    "max": 10.297029702970297
+   },
+   "lostRequests": {
+    "median": 891,
+    "min": 821,
+    "max": 936
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "cold-cache|rescue|restart": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 89.5339784228673,
+    "min": 89.3069306930693,
+    "max": 90.48419636852724
+   },
+   "lostRequests": {
+    "median": 8108,
+    "min": 8050,
+    "max": 8208
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 93.573264781491,
+    "min": 91.64420485175202,
+    "max": 95.88688946015425
+   },
+   "restarts": 10,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 9.384416702539818,
+    "min": 8.726625111308994,
+    "max": 10.834049871023216
+   }
+  },
+  "cold-cache|rescue|restart-services": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 84.57771005659556,
+    "min": 83.21507760532151,
+    "max": 94.10521632743855
+   },
+   "lostRequests": {
+    "median": 7771,
+    "min": 7462,
+    "max": 8461
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 96.03960396039604,
+    "min": 89.46015424164524,
+    "max": 96.91516709511568
+   },
+   "restarts": 10,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 21.496130696474637,
+    "min": 17.008014247551202,
+    "max": 23.684210526315788
+   }
+  },
+  "cold-cache|rescue|retry-budget:0.05": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 9020,
+    "min": 8922,
+    "max": 9188
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "cold-cache|rescue|static-concurrency:2": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 72.96570275722932,
+    "min": 71.7051705170517,
+    "max": 78.74401393121462
+   },
+   "lostRequests": {
+    "median": 6532,
+    "min": 6510,
+    "max": 7235
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 88.11252268602541,
+    "min": 75.96732588134137,
+    "max": 90.8726625111309
+   }
+  },
+  "cold-cache|rescue|static-rate:0.7": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 9020,
+    "min": 8922,
+    "max": 9188
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "lock-no-retries|prevent|none": {
+   "runs": 5,
+   "recovered": 5,
+   "recoverSeconds": {
+    "median": 12,
+    "min": 10,
+    "max": 13
+   },
+   "lostPercent": {
+    "median": 57.78443113772455,
+    "min": 51.280276816608996,
+    "max": 61.61290322580645
+   },
+   "lostRequests": {
+    "median": 2509,
+    "min": 2223,
+    "max": 2674
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "retry-storm|prevent|breaker:6000": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 2,
+    "min": 2,
+    "max": 2
+   },
+   "lostPercent": {
+    "median": 23.160322952710494,
+    "min": 22.869645324735146,
+    "max": 23.529411764705884
+   },
+   "lostRequests": {
+    "median": 1004,
+    "min": 993,
+    "max": 1016
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "retry-storm|prevent|controller:1.6": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 2.75,
+    "min": 2.5,
+    "max": 2.75
+   },
+   "lostPercent": {
+    "median": 24.18240442192538,
+    "min": 23.78316032295271,
+    "max": 24.91894395553497
+   },
+   "lostRequests": {
+    "median": 1050,
+    "min": 1031,
+    "max": 1076
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 3,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "retry-storm|prevent|drop-expired": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 97.85812989405804,
+    "min": 97.4163783160323,
+    "max": 97.96201945345067
+   },
+   "lostRequests": {
+    "median": 4230,
+    "min": 4223,
+    "max": 4249
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 11.788617886178862,
+    "min": 11.096075778078484,
+    "max": 14.073071718538566
+   }
+  },
+  "retry-storm|prevent|none": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 99.86104678091709,
+    "min": 99.30795847750865,
+    "max": 99.86181483187471
+   },
+   "lostRequests": {
+    "median": 4312,
+    "min": 4305,
+    "max": 4336
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "retry-storm|prevent|overload-control:0.7": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0.5,
+    "min": 0.5,
+    "max": 0.5
+   },
+   "lostPercent": {
+    "median": 17.068087077350626,
+    "min": 16.950713956701982,
+    "max": 17.554786620530564
+   },
+   "lostRequests": {
+    "median": 737,
+    "min": 736,
+    "max": 761
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "retry-storm|prevent|restart": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 94.80968858131487,
+    "min": 94.3344081068632,
+    "max": 94.81241315423807
+   },
+   "lostRequests": {
+    "median": 4096,
+    "min": 4094,
+    "max": 4110
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 97.93388429752066,
+    "min": 94.97716894977168,
+    "max": 98.5655737704918
+   },
+   "restarts": 9,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 11.637347767253045,
+    "min": 9.336941813261165,
+    "max": 16.93766937669377
+   }
+  },
+  "retry-storm|prevent|restart-services": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 94.53287197231833,
+    "min": 86.59603869184707,
+    "max": 95.04400185270958
+   },
+   "lostRequests": {
+    "median": 4098,
+    "min": 3760,
+    "max": 4104
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 97.52066115702479,
+    "min": 97.26027397260275,
+    "max": 97.95081967213115
+   },
+   "restarts": 9,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 15.155615696887686,
+    "min": 12.313937753721245,
+    "max": 61.111111111111114
+   }
+  },
+  "retry-storm|prevent|retry-budget:0.05": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 14.25,
+    "min": 11.75,
+    "max": 17
+   },
+   "lostPercent": {
+    "median": 65.30801296896712,
+    "min": 57.20876585928489,
+    "max": 75.58728696453247
+   },
+   "lostRequests": {
+    "median": 2820,
+    "min": 2480,
+    "max": 3282
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "retry-storm|prevent|static-concurrency:2": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 1,
+    "min": 1,
+    "max": 1.25
+   },
+   "lostPercent": {
+    "median": 19.430291801760074,
+    "min": 19.23076923076923,
+    "max": 19.792387543252595
+   },
+   "lostRequests": {
+    "median": 839,
+    "min": 835,
+    "max": 858
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "retry-storm|prevent|static-rate:0.7": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 99.55998147290413,
+    "min": 87.61245674740485,
+    "max": 99.74666052510364
+   },
+   "lostRequests": {
+    "median": 4299,
+    "min": 3798,
+    "max": 4331
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 1.7591339648173208,
+    "min": 0.6775067750677507,
+    "max": 71.17726657645467
+   }
+  },
+  "retry-storm|rescue|breaker:6000": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3007,
+    "min": 2962,
+    "max": 3016
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "retry-storm|rescue|controller-no-purge": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3007,
+    "min": 2962,
+    "max": 3016
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 5,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "retry-storm|rescue|controller-no-ramp": {
+   "runs": 5,
+   "recovered": 5,
+   "recoverSeconds": {
+    "median": 2.5,
+    "min": 2.25,
+    "max": 2.5
+   },
+   "lostPercent": {
+    "median": 12.13527851458886,
+    "min": 10.0597609561753,
+    "max": 12.462311557788945
+   },
+   "lostRequests": {
+    "median": 364,
+    "min": 303,
+    "max": 372
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 5,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "retry-storm|rescue|controller:1.6": {
+   "runs": 5,
+   "recovered": 5,
+   "recoverSeconds": {
+    "median": 4.25,
+    "min": 4,
+    "max": 4.25
+   },
+   "lostPercent": {
+    "median": 19.02228134353176,
+    "min": 18.136604774535808,
+    "max": 19.66499162479062
+   },
+   "lostRequests": {
+    "median": 571,
+    "min": 547,
+    "max": 587
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 5,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "retry-storm|rescue|drop-expired": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 97.04023944130363,
+    "min": 96.45225464190982,
+    "max": 97.31075697211155
+   },
+   "lostRequests": {
+    "median": 2909,
+    "min": 2858,
+    "max": 2931
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 11.748998664886514,
+    "min": 10.569105691056912,
+    "max": 14.479025710419485
+   }
+  },
+  "retry-storm|rescue|none": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3007,
+    "min": 2962,
+    "max": 3016
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "retry-storm|rescue|overload-control:0.7": {
+   "runs": 5,
+   "recovered": 5,
+   "recoverSeconds": {
+    "median": 0.75,
+    "min": 0.75,
+    "max": 0.75
+   },
+   "lostPercent": {
+    "median": 2.494180246092451,
+    "min": 2.0770519262981573,
+    "max": 2.6560424966799467
+   },
+   "lostRequests": {
+    "median": 75,
+    "min": 62,
+    "max": 80
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "retry-storm|rescue|restart": {
+   "runs": 5,
+   "recovered": 1,
+   "recoverSeconds": {
+    "median": 13.5,
+    "min": 13.5,
+    "max": 13.5
+   },
+   "lostPercent": {
+    "median": 92.52305665349144,
+    "min": 62.63262599469496,
+    "max": 93.46733668341709
+   },
+   "lostRequests": {
+    "median": 2790,
+    "min": 1889,
+    "max": 2809
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 96.73913043478261,
+    "min": 94.60154241645245,
+    "max": 98.45758354755783
+   },
+   "restarts": 10,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 100
+   }
+  },
+  "retry-storm|rescue|restart-services": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 91.99867197875166,
+    "min": 90.61671087533156,
+    "max": 96.04256734286665
+   },
+   "lostRequests": {
+    "median": 2771,
+    "min": 2716,
+    "max": 2888
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 97.27722772277228,
+    "min": 94.07008086253369,
+    "max": 98.7146529562982
+   },
+   "restarts": 10,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "retry-storm|rescue|retry-budget:0.05": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3007,
+    "min": 2962,
+    "max": 3016
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "retry-storm|rescue|static-concurrency:2": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 99.9003984063745,
+    "min": 99.76790450928382,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3001,
+    "min": 2962,
+    "max": 3009
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0.40650406504065045,
+    "min": 0,
+    "max": 0.9472259810554804
+   }
+  },
+  "retry-storm|rescue|static-rate:0.7": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3007,
+    "min": 2962,
+    "max": 3016
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "short-surge|prevent|breaker:6000": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 5.75
+   },
+   "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 24.283027738598964
+   },
+   "lostRequests": {
+    "median": 0,
+    "min": 0,
+    "max": 1033
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "short-surge|prevent|controller:1.6": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostRequests": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "short-surge|prevent|drop-expired": {
+   "runs": 3,
+   "recovered": 2,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 80.21641966596096
+   },
+   "lostRequests": {
+    "median": 0,
+    "min": 0,
+    "max": 3410
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 9.442724458204333,
+    "max": 100
+   }
+  },
+  "short-surge|prevent|none": {
+   "runs": 3,
+   "recovered": 1,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 74.20411985018727,
+    "min": 0,
+    "max": 80.78099270759822
+   },
+   "lostRequests": {
+    "median": 3170,
+    "min": 0,
+    "max": 3434
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 100
+   }
+  },
+  "short-surge|prevent|overload-control:0.7": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 1.340860973888497,
+    "min": 1.0343206393982134,
+    "max": 1.6151685393258426
+   },
+   "lostRequests": {
+    "median": 57,
+    "min": 44,
+    "max": 69
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "short-surge|prevent|restart": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 13.5
+   },
+   "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 40.168539325842694
+   },
+   "lostRequests": {
+    "median": 0,
+    "min": 0,
+    "max": 1716
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 96.18834080717488,
+    "max": 100
+   },
+   "restarts": 2,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "short-surge|prevent|restart-services": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 2
+   },
+   "lostPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 6.469066102093625
+   },
+   "lostRequests": {
+    "median": 0,
+    "min": 0,
+    "max": 275
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 98.31932773109243,
+    "max": 100
+   },
+   "restarts": 1,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "short-surge|prevent|retry-budget:0.05": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0.75,
+    "min": 0.5,
+    "max": 1.25
+   },
+   "lostPercent": {
+    "median": 5.951540813926135,
+    "min": 5.2434456928838955,
+    "max": 14.668547249647391
+   },
+   "lostRequests": {
+    "median": 253,
+    "min": 224,
+    "max": 624
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "short-surge|prevent|static-concurrency:2": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 1.058574453069866,
+    "min": 1.006554307116105,
+    "max": 1.2929007992477668
+   },
+   "lostRequests": {
+    "median": 45,
+    "min": 43,
+    "max": 55
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "short-surge|prevent|static-rate:0.7": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "lostPercent": {
+    "median": 5.195110484250118,
+    "min": 5.149812734082397,
+    "max": 5.528111032698189
+   },
+   "lostRequests": {
+    "median": 221,
+    "min": 220,
+    "max": 235
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "stale-queue|prevent|breaker:6000": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 2.25,
+    "min": 2.25,
+    "max": 2.5
+   },
+   "lostPercent": {
+    "median": 25.647058823529413,
+    "min": 24.23515296940612,
+    "max": 26.091954022988507
+   },
+   "lostRequests": {
+    "median": 436,
+    "min": 404,
+    "max": 454
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "stale-queue|prevent|controller:1.6": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 4.75,
+    "min": 4.5,
+    "max": 4.75
+   },
+   "lostPercent": {
+    "median": 31.264367816091955,
+    "min": 30.95380923815237,
+    "max": 31.941176470588236
+   },
+   "lostRequests": {
+    "median": 543,
+    "min": 516,
+    "max": 544
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 3,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "stale-queue|prevent|drop-expired": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 94.47058823529412,
+    "min": 93.22135572885423,
+    "max": 94.59770114942529
+   },
+   "lostRequests": {
+    "median": 1606,
+    "min": 1554,
+    "max": 1646
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 31.756756756756754,
+    "min": 29.01234567901235,
+    "max": 40.35714285714286
+   }
+  },
+  "stale-queue|prevent|none": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 1700,
+    "min": 1667,
+    "max": 1740
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "stale-queue|prevent|overload-control:0.7": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0,
+    "min": 0,
+    "max": 0.25
+   },
+   "lostPercent": {
+    "median": 18.58823529411765,
+    "min": 17.156568686262748,
+    "max": 19.195402298850574
+   },
+   "lostRequests": {
+    "median": 316,
+    "min": 286,
+    "max": 334
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "stale-queue|prevent|restart": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 1700,
+    "min": 1667,
+    "max": 1740
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 97.95704557359875,
+    "min": 97.78129952456418,
+    "max": 98.73150105708245
+   },
+   "restarts": 9,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "stale-queue|prevent|restart-services": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 1700,
+    "min": 1667,
+    "max": 1740
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 97.83412572636027,
+    "min": 94.76775226908703,
+    "max": 98.505072076882
+   },
+   "restarts": 9,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "stale-queue|prevent|retry-budget:0.05": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 5.25,
+    "min": 5,
+    "max": 6.25
+   },
+   "lostPercent": {
+    "median": 35.632183908045974,
+    "min": 34.07318536292741,
+    "max": 40.05882352941177
+   },
+   "lostRequests": {
+    "median": 620,
+    "min": 568,
+    "max": 681
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "stale-queue|prevent|static-concurrency:2": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0.25,
+    "min": 0.25,
+    "max": 0.5
+   },
+   "lostPercent": {
+    "median": 19.482758620689655,
+    "min": 17.456508698260347,
+    "max": 20.11764705882353
+   },
+   "lostRequests": {
+    "median": 339,
+    "min": 291,
+    "max": 342
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "stale-queue|prevent|static-rate:0.7": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 88.94117647058823,
+    "min": 86.02279544091182,
+    "max": 90.11494252873563
+   },
+   "lostRequests": {
+    "median": 1512,
+    "min": 1434,
+    "max": 1568
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 62.16216216216216,
+    "min": 52.46913580246913,
+    "max": 78.21428571428571
+   }
+  },
+  "stale-queue|rescue|breaker:6000": {
+   "runs": 5,
+   "recovered": 1,
+   "recoverSeconds": {
+    "median": 15.5,
+    "min": 15.5,
+    "max": 15.5
+   },
+   "lostPercent": {
+    "median": 100,
+    "min": 76.71821305841924,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 1187,
+    "min": 893,
+    "max": 1201
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 95
+   }
+  },
+  "stale-queue|rescue|controller-no-purge": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 99.24178601516428,
+    "min": 98.62542955326461,
+    "max": 99.3338884263114
+   },
+   "lostRequests": {
+    "median": 1178,
+    "min": 1148,
+    "max": 1193
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 5,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 3.040540540540541,
+    "min": 2.5974025974025974,
+    "max": 5
+   }
+  },
+  "stale-queue|rescue|controller-no-ramp": {
+   "runs": 5,
+   "recovered": 5,
+   "recoverSeconds": {
+    "median": 3.5,
+    "min": 3.25,
+    "max": 3.5
+   },
+   "lostPercent": {
+    "median": 15.164279696714406,
+    "min": 14.607679465776293,
+    "max": 15.97938144329897
+   },
+   "lostRequests": {
+    "median": 180,
+    "min": 175,
+    "max": 186
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 5,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "stale-queue|rescue|controller:1.6": {
+   "runs": 5,
+   "recovered": 5,
+   "recoverSeconds": {
+    "median": 5,
+    "min": 4.75,
+    "max": 5
+   },
+   "lostPercent": {
+    "median": 21.061499578770007,
+    "min": 19.931856899488928,
+    "max": 22.33676975945017
+   },
+   "lostRequests": {
+    "median": 250,
+    "min": 234,
+    "max": 266
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 5,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "stale-queue|rescue|drop-expired": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 91.65275459098497,
+    "min": 90.09159034138219,
+    "max": 92.33390119250426
+   },
+   "lostRequests": {
+    "median": 1082,
+    "min": 1068,
+    "max": 1098
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 34.285714285714285,
+    "min": 30.246913580246915,
+    "max": 38.63636363636363
+   }
+  },
+  "stale-queue|rescue|none": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 1187,
+    "min": 1164,
+    "max": 1201
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "stale-queue|rescue|overload-control:0.7": {
+   "runs": 5,
+   "recovered": 5,
+   "recoverSeconds": {
+    "median": 1.75,
+    "min": 1.5,
+    "max": 1.75
+   },
+   "lostPercent": {
+    "median": 6.984667802385008,
+    "min": 5.676126878130217,
+    "max": 7.8348778433024435
+   },
+   "lostRequests": {
+    "median": 82,
+    "min": 68,
+    "max": 93
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "stale-queue|rescue|restart": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 1187,
+    "min": 1164,
+    "max": 1201
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 98.34815756035579,
+    "min": 96.90210656753408,
+    "max": 99.47780678851174
+   },
+   "restarts": 15,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "stale-queue|rescue|restart-services": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 1187,
+    "min": 1164,
+    "max": 1201
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 97.55639097744361,
+    "min": 97.39517153748412,
+    "max": 99.02088772845953
+   },
+   "restarts": 15,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "stale-queue|rescue|retry-budget:0.05": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 1187,
+    "min": 1164,
+    "max": 1201
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "stale-queue|rescue|static-concurrency:2": {
+   "runs": 5,
+   "recovered": 5,
+   "recoverSeconds": {
+    "median": 13.75,
+    "min": 12.5,
+    "max": 14
+   },
+   "lostPercent": {
+    "median": 67.03577512776832,
+    "min": 61.42611683848797,
+    "max": 69.75568660488626
+   },
+   "lostRequests": {
+    "median": 787,
+    "min": 715,
+    "max": 828
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "stale-queue|rescue|static-rate:0.7": {
+   "runs": 5,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 1187,
+    "min": 1164,
+    "max": 1201
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  }
+ },
+ "heldout": {
+  "hidden-minority|rescue|breaker:6000": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 23.217153112307546,
+    "min": 21.891841665118008,
+    "max": 24.449506454062263
+   },
+   "lostRequests": {
+    "median": 2458,
+    "min": 2356,
+    "max": 2576
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 53.37961271465108,
+    "min": 47.6592478894858,
+    "max": 56.88005886681383
+   }
+  },
+  "hidden-minority|rescue|controller:1.6": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 23.056578823084916,
+    "min": 16.957814532614755,
+    "max": 23.18716780561883
+   },
+   "lostRequests": {
+    "median": 2441,
+    "min": 1825,
+    "max": 2443
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 3,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 54.000730727073446,
+    "min": 52.801227935533376,
+    "max": 76.34289919058132
+   }
+  },
+  "hidden-minority|rescue|drop-expired": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 16.888637007650892,
+    "min": 16.43746515517562,
+    "max": 17.482915717539864
+   },
+   "lostRequests": {
+    "median": 1788,
+    "min": 1769,
+    "max": 1842
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 77.45706978443552,
+    "min": 75.17267843438219,
+    "max": 77.92494481236203
+   }
+  },
+  "hidden-minority|rescue|none": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 17.896301802638916,
+    "min": 17.67274107820805,
+    "max": 18.24879569283083
+   },
+   "lostRequests": {
+    "median": 1926,
+    "min": 1862,
+    "max": 1932
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 72.62693156732892,
+    "min": 72.59773474607233,
+    "max": 75.0575594781274
+   }
+  },
+  "hidden-minority|rescue|overload-control:0.7": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0.75,
+    "min": 0.75,
+    "max": 0.75
+   },
+   "lostPercent": {
+    "median": 3.1226271829916477,
+    "min": 2.9186738452819494,
+    "max": 3.7725329864337485
+   },
+   "lostRequests": {
+    "median": 329,
+    "min": 309,
+    "max": 406
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 97.7924944812362,
+    "max": 100
+   }
+  },
+  "hidden-minority|rescue|restart": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 17.313686596769625,
+    "min": 16.957814532614755,
+    "max": 17.957479119210326
+   },
+   "lostRequests": {
+    "median": 1833,
+    "min": 1825,
+    "max": 1892
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 3,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 76.21483375959079,
+    "min": 73.90636991557943,
+    "max": 76.34289919058132
+   }
+  },
+  "hidden-minority|rescue|restart-services": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 17.342023236044206,
+    "min": 16.590736522399393,
+    "max": 17.747630551942017
+   },
+   "lostRequests": {
+    "median": 1836,
+    "min": 1748,
+    "max": 1910
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 99.74358974358975,
+    "max": 100
+   },
+   "restarts": 3,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 76.10522469857509,
+    "min": 73.21559970566594,
+    "max": 79.43207981580967
+   }
+  },
+  "hidden-minority|rescue|retry-budget:0.05": {
+   "runs": 3,
+   "recovered": 2,
+   "recoverSeconds": {
+    "median": 15.625,
+    "min": 15.5,
+    "max": 15.75
+   },
+   "lostPercent": {
+    "median": 11.910834041749315,
+    "min": 11.522021929009478,
+    "max": 18.470007593014426
+   },
+   "lostRequests": {
+    "median": 1261,
+    "min": 1240,
+    "max": 1946
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 97.11362805991962,
+    "min": 71.8342287029931,
+    "max": 97.7924944812362
+   }
+  },
+  "hidden-minority|rescue|static-concurrency:2": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 10.5,
+    "min": 10.5,
+    "max": 10.75
+   },
+   "lostPercent": {
+    "median": 45.928246013667426,
+    "min": 45.1591574572589,
+    "max": 46.2181750603977
+   },
+   "lostRequests": {
+    "median": 4839,
+    "min": 4781,
+    "max": 4974
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 99.7697620874904,
+    "min": 99.67117281695288,
+    "max": 100
+   }
+  },
+  "hidden-minority|rescue|static-rate:0.7": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 73.10908753019885,
+    "min": 72.8454821564161,
+    "max": 74.19476716728063
+   },
+   "lostRequests": {
+    "median": 7855,
+    "min": 7675,
+    "max": 7868
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 32.74466519499632,
+    "min": 32.59042747533796,
+    "max": 34.11358403683807
+   }
+  },
+  "surge-both-flows|rescue|breaker:6000": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3587,
+    "min": 3573,
+    "max": 3587
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "surge-both-flows|rescue|controller:1.6": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 4.25,
+    "min": 4.25,
+    "max": 4.5
+   },
+   "lostPercent": {
+    "median": 20.072483969891273,
+    "min": 18.037357122943963,
+    "max": 20.431010355443604
+   },
+   "lostRequests": {
+    "median": 720,
+    "min": 647,
+    "max": 730
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 78.9403085177733,
+    "min": 77.60695187165776,
+    "max": 80.57990559676331
+   },
+   "restarts": 0,
+   "interventions": 6,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "surge-both-flows|rescue|drop-expired": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 98.29275118947663,
+    "min": 97.90911625313633,
+    "max": 98.32729300250907
+   },
+   "lostRequests": {
+    "median": 3512,
+    "min": 3512,
+    "max": 3527
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 7.042253521126761,
+    "min": 5.681818181818182,
+    "max": 7.349966284558327
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 6.726457399103139,
+    "min": 6.68859649122807,
+    "max": 8.232711306256862
+   }
+  },
+  "surge-both-flows|rescue|none": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3587,
+    "min": 3573,
+    "max": 3587
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "surge-both-flows|rescue|overload-control:0.7": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 0.75,
+    "min": 0.75,
+    "max": 1
+   },
+   "lostPercent": {
+    "median": 2.509060496236409,
+    "min": 2.313911346529133,
+    "max": 2.714805485586342
+   },
+   "lostRequests": {
+    "median": 90,
+    "min": 83,
+    "max": 97
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 93.0546190155091,
+    "min": 92.37967914438502,
+    "max": 93.2260228034876
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "surge-both-flows|rescue|restart": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 99.33091720100363,
+    "min": 97.17324377274,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3563,
+    "min": 3472,
+    "max": 3587
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "restarts": 6,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "surge-both-flows|rescue|restart-services": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 98.01287433529247,
+    "min": 94.31279620853081,
+    "max": 99.30303875104545
+   },
+   "lostRequests": {
+    "median": 3502,
+    "min": 3383,
+    "max": 3562
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "restarts": 6,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "surge-both-flows|rescue|retry-budget:0.05": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3587,
+    "min": 3573,
+    "max": 3587
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "surge-both-flows|rescue|static-concurrency:2": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3587,
+    "min": 3573,
+    "max": 3587
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 33.37828725556305,
+    "min": 21.663313212608987,
+    "max": 35.76203208556149
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "surge-both-flows|rescue|static-rate:0.7": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3587,
+    "min": 3573,
+    "max": 3587
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  }
+ },
+ "long": {
+  "cold-cache|rescue|breaker:6000": {
+   "runs": 1,
+   "recovered": 1,
+   "recoverSeconds": {
+    "median": 63,
+    "min": 63,
+    "max": 63
+   },
+   "lostPercent": {
+    "median": 38.7221130648892,
+    "min": 38.7221130648892,
+    "max": 38.7221130648892
+   },
+   "lostRequests": {
+    "median": 15569,
+    "min": 15569,
+    "max": 15569
+   },
+   "relapses": 1,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "cold-cache|rescue|none": {
+   "runs": 1,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 40207,
+    "min": 40207,
+    "max": 40207
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 99.71925884334644,
+    "min": 99.71925884334644,
+    "max": 99.71925884334644
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "cold-cache|rescue|retry-budget:0.05": {
+   "runs": 1,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 40207,
+    "min": 40207,
+    "max": 40207
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 96.29421673217293,
+    "min": 96.29421673217293,
+    "max": 96.29421673217293
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "cold-cache|rescue|static-concurrency:2": {
+   "runs": 1,
+   "recovered": 1,
+   "recoverSeconds": {
+    "median": 16,
+    "min": 16,
+    "max": 16
+   },
+   "lostPercent": {
+    "median": 15.522172755987762,
+    "min": 15.522172755987762,
+    "max": 15.522172755987762
+   },
+   "lostRequests": {
+    "median": 6241,
+    "min": 6241,
+    "max": 6241
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "cold-cache|rescue|static-rate:0.7": {
+   "runs": 1,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 86.04720571044842,
+    "min": 86.04720571044842,
+    "max": 86.04720571044842
+   },
+   "lostRequests": {
+    "median": 34597,
+    "min": 34597,
+    "max": 34597
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 40.415704387990765,
+    "min": 40.415704387990765,
+    "max": 40.415704387990765
+   }
+  },
+  "retry-storm|rescue|breaker:6000": {
+   "runs": 1,
+   "recovered": 1,
+   "recoverSeconds": {
+    "median": 25.75,
+    "min": 25.75,
+    "max": 25.75
+   },
+   "lostPercent": {
+    "median": 28.593831677992682,
+    "min": 28.593831677992682,
+    "max": 28.593831677992682
+   },
+   "lostRequests": {
+    "median": 3829,
+    "min": 3829,
+    "max": 3829
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "retry-storm|rescue|none": {
+   "runs": 1,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 13391,
+    "min": 13391,
+    "max": 13391
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "retry-storm|rescue|retry-budget:0.05": {
+   "runs": 1,
+   "recovered": 1,
+   "recoverSeconds": {
+    "median": 70.75,
+    "min": 70.75,
+    "max": 70.75
+   },
+   "lostPercent": {
+    "median": 78.82906429691585,
+    "min": 78.82906429691585,
+    "max": 78.82906429691585
+   },
+   "lostRequests": {
+    "median": 10556,
+    "min": 10556,
+    "max": 10556
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "retry-storm|rescue|static-concurrency:2": {
+   "runs": 1,
+   "recovered": 1,
+   "recoverSeconds": {
+    "median": 22.75,
+    "min": 22.75,
+    "max": 22.75
+   },
+   "lostPercent": {
+    "median": 24.65088492270928,
+    "min": 24.65088492270928,
+    "max": 24.65088492270928
+   },
+   "lostRequests": {
+    "median": 3301,
+    "min": 3301,
+    "max": 3301
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "retry-storm|rescue|static-rate:0.7": {
+   "runs": 1,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 13391,
+    "min": 13391,
+    "max": 13391
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "stale-queue|rescue|breaker:6000": {
+   "runs": 1,
+   "recovered": 1,
+   "recoverSeconds": {
+    "median": 22.5,
+    "min": 22.5,
+    "max": 22.5
+   },
+   "lostPercent": {
+    "median": 25.055886736214607,
+    "min": 25.055886736214607,
+    "max": 25.055886736214607
+   },
+   "lostRequests": {
+    "median": 1345,
+    "min": 1345,
+    "max": 1345
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "stale-queue|rescue|none": {
+   "runs": 1,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 5368,
+    "min": 5368,
+    "max": 5368
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "stale-queue|rescue|retry-budget:0.05": {
+   "runs": 1,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 43.200447093889714,
+    "min": 43.200447093889714,
+    "max": 43.200447093889714
+   },
+   "lostRequests": {
+    "median": 2319,
+    "min": 2319,
+    "max": 2319
+   },
+   "relapses": 1,
+   "otherFlowPercent": {
+    "median": 92.42234294469982,
+    "min": 92.42234294469982,
+    "max": 92.42234294469982
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 90.16949152542372,
+    "min": 90.16949152542372,
+    "max": 90.16949152542372
+   }
+  },
+  "stale-queue|rescue|static-concurrency:2": {
+   "runs": 1,
+   "recovered": 1,
+   "recoverSeconds": {
+    "median": 14.5,
+    "min": 14.5,
+    "max": 14.5
+   },
+   "lostPercent": {
+    "median": 15.387481371087928,
+    "min": 15.387481371087928,
+    "max": 15.387481371087928
+   },
+   "lostRequests": {
+    "median": 826,
+    "min": 826,
+    "max": 826
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "stale-queue|rescue|static-rate:0.7": {
+   "runs": 1,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 98.32339791356185,
+    "min": 98.32339791356185,
+    "max": 98.32339791356185
+   },
+   "lostRequests": {
+    "median": 5278,
+    "min": 5278,
+    "max": 5278
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 30.508474576271187,
+    "min": 30.508474576271187,
+    "max": 30.508474576271187
+   }
+  }
+ },
+ "unfriendly": {
+  "endless-half-capacity|rescue|controller": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 62.51660026560425,
+    "min": 55.300472653612424,
+    "max": 62.56631299734748
+   },
+   "lostRequests": {
+    "median": 1883,
+    "min": 1638,
+    "max": 1887
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 3,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 45.9349593495935,
+    "min": 42.625169147496614,
+    "max": 48.17320703653586
+   }
+  },
+  "endless-half-capacity|rescue|none": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3012,
+    "min": 2962,
+    "max": 3016
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "endless-half-capacity|rescue|overload-control:0.5": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 38.6604774535809,
+    "min": 38.048615800135046,
+    "max": 39.243027888446214
+   },
+   "lostRequests": {
+    "median": 1166,
+    "min": 1127,
+    "max": 1182
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 64.00541271989174,
+    "min": 63.27913279132791,
+    "max": 66.17050067658998
+   }
+  },
+  "endless-partial|rescue|controller": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 96.37377963737796,
+    "min": 96.13878007834359,
+    "max": 96.5564738292011
+   },
+   "lostRequests": {
+    "median": 3455,
+    "min": 3436,
+    "max": 3505
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 3,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0.2242152466367713,
+    "min": 0.11173184357541899,
+    "max": 0.22650056625141565
+   }
+  },
+  "endless-partial|rescue|none": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 46.06060606060606,
+    "min": 45.91352859135286,
+    "max": 46.83827644096251
+   },
+   "lostRequests": {
+    "median": 1672,
+    "min": 1646,
+    "max": 1674
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 47.90486976217441,
+    "min": 44.843049327354265,
+    "max": 48.26815642458101
+   }
+  },
+  "endless-partial|rescue|overload-control:0.5": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 98.88080581980974,
+    "min": 98.74476987447699,
+    "max": 99.11845730027548
+   },
+   "lostRequests": {
+    "median": 3540,
+    "min": 3534,
+    "max": 3598
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0.4530011325028313,
+    "min": 0.33519553072625696,
+    "max": 0.8968609865470852
+   }
+  },
+  "fault-returns|rescue|controller": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 10.25,
+    "min": 10.25,
+    "max": 11.25
+   },
+   "lostPercent": {
+    "median": 48.548278190411885,
+    "min": 48.00796812749004,
+    "max": 54.244031830238725
+   },
+   "lostRequests": {
+    "median": 1446,
+    "min": 1438,
+    "max": 1636
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 3,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "fault-returns|rescue|none": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 3012,
+    "min": 2962,
+    "max": 3016
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "fault-returns|rescue|overload-control:0.5": {
+   "runs": 3,
+   "recovered": 3,
+   "recoverSeconds": {
+    "median": 5,
+    "min": 4.75,
+    "max": 5
+   },
+   "lostPercent": {
+    "median": 12.168435013262599,
+    "min": 12.084993359893758,
+    "max": 12.559081701553005
+   },
+   "lostRequests": {
+    "median": 367,
+    "min": 364,
+    "max": 372
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   }
+  },
+  "small-slow|rescue|controller": {
+   "runs": 3,
+   "recovered": 2,
+   "recoverSeconds": {
+    "median": 10.125,
+    "min": 5.5,
+    "max": 14.75
+   },
+   "lostPercent": {
+    "median": 22.80701754385965,
+    "min": 5.660377358490566,
+    "max": 32.89473684210526
+   },
+   "lostRequests": {
+    "median": 13,
+    "min": 3,
+    "max": 25
+   },
+   "relapses": 4,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 4,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 95.23809523809523,
+    "max": 100
+   }
+  },
+  "small-slow|rescue|none": {
+   "runs": 3,
+   "recovered": 0,
+   "recoverSeconds": null,
+   "lostPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "lostRequests": {
+    "median": 57,
+    "min": 53,
+    "max": 76
+   },
+   "relapses": 0,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "small-slow|rescue|overload-control:0.5": {
+   "runs": 3,
+   "recovered": 2,
+   "recoverSeconds": {
+    "median": 9.375,
+    "min": 5.5,
+    "max": 13.25
+   },
+   "lostPercent": {
+    "median": 11.320754716981131,
+    "min": 7.017543859649122,
+    "max": 17.105263157894736
+   },
+   "lostRequests": {
+    "median": 6,
+    "min": 4,
+    "max": 13
+   },
+   "relapses": 1,
+   "otherFlowPercent": {
+    "median": 100,
+    "min": 100,
+    "max": 100
+   },
+   "restarts": 0,
+   "interventions": 0,
+   "wronglyDroppedJobs": 0,
+   "tailPercent": {
+    "median": 100,
+    "min": 85.71428571428571,
+    "max": 100
+   }
+  }
+ }
+}
